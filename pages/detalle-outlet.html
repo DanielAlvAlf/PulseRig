@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -120,23 +119,14 @@
         El anuncio "RTX 4070 Super" dejará de estar visible en el Outlet. Esta acción no se puede deshacer.
       </p>
       <div class="modal-confirmacion__acciones">
-        <button type="button" class="btn btn-secundario" onclick="document.getElementById('modalEliminarAnuncio').classList.remove('show')">Cancelar</button>
+        <button type="button" class="btn btn-secundario" data-dismiss="modal">Cancelar</button>
         <button type="button" class="btn btn-critico">Eliminar anuncio</button>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
-  <script>
-    // TODO fase 2: sustituir por lógica real de confirmación/eliminación en servidor.
-    document.getElementById('modalEliminarAnuncio').querySelectorAll('[data-target]');
-    document.querySelectorAll('[data-target="#modalEliminarAnuncio"]').forEach(function (boton) {
-      boton.addEventListener('click', function () {
-        document.getElementById('modalEliminarAnuncio').classList.add('show');
-      });
-    });
-  </script>
+  <!-- TODO fase 2: sustituir por lógica real de confirmación/eliminación en servidor.
+       Abrir y cerrar la ventana lo hace js/main.js (data-toggle / data-dismiss). -->
+  <script src="../js/main.js"></script>
 </body>
 </html>

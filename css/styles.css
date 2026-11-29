@@ -101,10 +101,21 @@ img {
   display: block;
 }
 
+/* Los iconos SVG en línea se alinean con el texto que tienen al lado */
+svg {
+  overflow: hidden;
+  vertical-align: middle;
+}
+
 button {
   font: inherit;
+  margin: 0;
   background: none;
   border: none;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 input, select, textarea {
@@ -345,6 +356,10 @@ main {
   opacity: 0.6;
 }
 
+.menu-enlaces a:hover {
+  opacity: 1;
+}
+
 .menu-enlaces a[aria-current="page"] {
   opacity: 1;
   color: var(--sano);
@@ -553,6 +568,7 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   font-family: var(--fuente-sans);
   font-size: 0.9rem;
   font-weight: 600;
@@ -1044,7 +1060,7 @@ select.campo {
    peor a mejor Health Score. 
    ------------------------------------------------------------------------ */
 /* Cada equipo es un enlace a su ficha. El data-estado va en el div de dentro
-   para que el color de hover de Bootstrap no lo pise */
+   para que el color del enlace no lo pise */
 .equipo-canal {
   display: block;
   border-bottom: 1px dashed var(--linea);
@@ -1054,7 +1070,7 @@ select.campo {
   border-bottom: none;
 }
 
-/* Bootstrap subraya los enlaces al pasar el ratón: aquí solo se aclara el fondo */
+/* Al pasar el ratón no se subraya: solo se aclara el fondo */
 .equipo-canal:hover {
   background: rgba(242, 246, 251, 0.04);
   text-decoration: none;
@@ -1566,8 +1582,8 @@ select.campo {
     display: none;
   }
 
-  /* En escritorio los filtros se ven siempre. Hace falta !important para
-     ganar a la regla .collapse de Bootstrap (igual que en .menu-grupo) */
+  /* En escritorio los filtros se ven siempre, estén desplegados o no
+     (!important, igual que en .menu-grupo, para ganar a .collapse:not(.show)) */
   .filtros__panel.collapse {
     display: flex !important;
   }

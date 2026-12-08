@@ -63,6 +63,9 @@
   --espacio-xl: 1.6rem;
   --espacio-seccion: 4rem;
 
+  /* Transiciones: misma duración en toda la web para que se sienta igual */
+  --transicion: 0.2s ease;
+
   /* Tipografía */
   --fuente-titulos: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* rótulos del plano */
   --fuente-sans: 'Barlow', sans-serif;                               /* texto */
@@ -250,11 +253,16 @@ p {
   50% { opacity: 0.25; }
 }
 
-/* Quien prefiera menos movimiento ve las líneas quietas y completas */
+/* Quien prefiera menos movimiento ve las líneas quietas y completas,
+   y las tarjetas y botones no se desplazan al pasar el ratón */
 @media (prefers-reduced-motion: reduce) {
   .pulso, .latido {
     animation: none;
     stroke-dasharray: none;
+  }
+
+  .btn, .tarjeta--anuncio {
+    transform: none !important;
   }
 }
 
@@ -364,6 +372,7 @@ main {
   font-size: 0.95rem;
   color: var(--hielo);
   opacity: 0.6;
+  transition: opacity var(--transicion), color var(--transicion);  /* se ilumina poco a poco */
 }
 
 .menu-enlaces a:hover {
@@ -606,7 +615,9 @@ main {
   border: 1px solid transparent;
   cursor: pointer;
   gap: var(--espacio-xs);  /* separa el icono de Font Awesome del texto */
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  /* Color, borde, sombra y desplazamiento cambian suavemente al pasar el ratón */
+  transition: background-color var(--transicion), border-color var(--transicion),
+              color var(--transicion), box-shadow var(--transicion), transform var(--transicion);
 }
 
 .btn:disabled {
@@ -629,6 +640,8 @@ main {
 .btn-primario:hover:not(:disabled) {
   background: var(--sano);
   color: var(--grafito);
+  transform: translateY(-2px);              /* el botón "sube" un poco */
+  box-shadow: 0 6px 16px var(--sombra-color);
 }
 
 .btn-secundario {
@@ -639,6 +652,7 @@ main {
 
 .btn-secundario:hover:not(:disabled) {
   border-color: var(--sano);
+  color: var(--sano);
 }
 
 .btn-critico {
@@ -682,10 +696,13 @@ main {
   font-family: var(--fuente-sans);
   font-size: 0.92rem;
   outline: none;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
 }
 
+/* Al escribir, el campo se marca con un halo verde (sustituye al outline) */
 .campo:focus {
   border-color: var(--sano);
+  box-shadow: 0 0 0 3px var(--sano-fondo);
 }
 
 /* Campo con icono de Font Awesome a la izquierda (login, registro, buscador).
@@ -701,6 +718,12 @@ main {
   transform: translateY(-50%);
   color: var(--gris-frio);
   pointer-events: none;  /* el clic pasa al campo */
+  transition: color var(--transicion);
+}
+
+/* El icono se pinta de verde mientras el campo tiene el foco */
+.campo-con-icono:focus-within i {
+  color: var(--sano);
 }
 
 .campo-con-icono .campo {
@@ -1128,6 +1151,7 @@ select.campo {
 .equipo-canal {
   display: block;
   border-bottom: 1px dashed var(--linea);
+  transition: background-color var(--transicion);
 }
 
 .equipo-canal:last-child {
@@ -1198,6 +1222,13 @@ select.campo {
   margin-left: auto;
   font-weight: 600;
   color: var(--hielo);
+  transition: color var(--transicion), transform var(--transicion);
+}
+
+/* Al pasar por el equipo, "Ver ficha →" se pinta de verde y avanza */
+.equipo-canal:hover .equipo-canal__ver {
+  color: var(--sano);
+  transform: translateX(4px);
 }
 
 /* --- detalle-equipo.html ------------------------------------------------
@@ -1211,6 +1242,7 @@ select.campo {
   color: var(--gris-frio);
   font-size: 0.9rem;
   margin-bottom: var(--espacio-md);
+  transition: color var(--transicion);
 }
 
 .enlace-volver:hover {
@@ -1397,6 +1429,18 @@ select.campo {
   flex: 1;
 }
 
+/* Tarjeta de anuncio: al pasar el ratón sube y su sombra crece,
+   como una hoja que se levanta del plano */
+.tarjeta--anuncio {
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.tarjeta--anuncio:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-elevada);
+  border-color: var(--hielo);
+}
+
 /* --- detalle-outlet.html --- */
 .detalle-outlet {
   display: flex;
@@ -1521,6 +1565,7 @@ select.campo {
   margin-top: var(--espacio-xs);
   font-size: 0.8rem;
   color: var(--gris-frio);
+  transition: color var(--transicion);
 }
 
 .widget-publico__enlace:hover {

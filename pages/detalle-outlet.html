@@ -81,6 +81,47 @@
               </div>
             </div>
 
+            <!-- CERTIFICADO DE ESTADO: el comprador ve el Health Score real de la
+                 pieza, calculado con su historial en PulseRig (datos de ejemplo).
+                 El sello es una imagen de fondo con background-size: contain. -->
+            <section class="certificado" data-estado="atencion">
+              <div class="certificado__cabecera">
+                <div>
+                  <p class="etiqueta-dato"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificado de estado · PR-CERT-0042</p>
+                  <h2>Estado de la pieza</h2>
+                </div>
+                <span class="certificado__sello" role="img" aria-label="Sello de certificado verificado por PulseRig"></span>
+              </div>
+              <p class="certificado__nota"><span class="certificado__cifra">68</span> <span class="etiqueta-dato">/ 100 · Atención</span></p>
+              <div class="tarjeta__cuerpo">
+                <div class="tarjeta__fila">
+                  <span class="tarjeta__fila-etiqueta">Procedencia</span>
+                  <span class="tarjeta__fila-valor">Torre principal, de 03/2024 a 11/2026</span>
+                </div>
+                <div class="tarjeta__fila">
+                  <span class="tarjeta__fila-etiqueta">Temperatura máxima</span>
+                  <span class="tarjeta__fila-valor" data-estado="sano">79 °C en carga</span>
+                </div>
+                <div class="tarjeta__fila">
+                  <span class="tarjeta__fila-etiqueta">Mantenimientos registrados</span>
+                  <span class="tarjeta__fila-valor">5</span>
+                </div>
+                <div class="tarjeta__fila">
+                  <span class="tarjeta__fila-etiqueta">Última limpieza</span>
+                  <span class="tarjeta__fila-valor" data-estado="sano">26/11/2026</span>
+                </div>
+                <div class="tarjeta__fila">
+                  <span class="tarjeta__fila-etiqueta">Garantía</span>
+                  <span class="tarjeta__fila-valor" data-estado="atencion">caduca en 8 días</span>
+                </div>
+              </div>
+              <p class="texto-pequeno certificado__pie">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Emitido por PulseRig el 05/12/2026 con el historial real de la pieza.
+                <a href="publico.html">Ver un certificado público de ejemplo</a>
+              </p>
+            </section>
+
             <div style="margin-top: var(--espacio-lg);">
               <h3>Observaciones del vendedor</h3>
               <p class="texto-secundario" style="margin-top: var(--espacio-xs);">

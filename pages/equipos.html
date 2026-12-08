@@ -51,7 +51,7 @@
       MIS EQUIPOS · Rediseño "hoja de calco"
       Bloques, de arriba abajo:
         1. Cabecera: título y botón para añadir un equipo.
-        2. Aviso con los equipos que necesitan atención.
+        2. Panel de alertas: lista única de mantenimientos, garantías y temperaturas.
         3. Monitor: un canal por equipo, ordenados de peor a mejor Health Score.
            Cada canal enlaza a la ficha del equipo.
       Los colores de estado se ponen con data-estado (ver styles.css, ESTADOS).
@@ -68,14 +68,60 @@
           <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo equipo</button>
         </div>
 
-        <!-- ===== 2. AVISO ===== -->
-        <div class="alerta alerta--critica">
-          <span class="latido" data-estado="critico">●</span>
-          <div>
-            <p class="alerta__titulo">2 equipos necesitan atención</p>
-            <p class="alerta__texto">Servidor casero lleva 210 días sin mantenimiento y Portátil de trabajo lleva 94 días. Están arriba del todo.</p>
+        <!-- ===== 2. PANEL DE ALERTAS =====
+             Lista única con todo lo que necesita atención en tus equipos:
+             mantenimientos atrasados, garantías y temperaturas altas.
+             Va de más a menos urgente; la primera se destaca con :first-child.
+             Cada alerta enlaza a la ficha del equipo. Datos de ejemplo. -->
+        <section class="alertas">
+          <div class="alertas__cabecera">
+            <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Alertas</h2>
+            <p class="etiqueta-dato">5 avisos · <span data-estado="critico">2 críticos</span> · <span data-estado="atencion">3 de atención</span></p>
           </div>
-        </div>
+          <ul class="alertas__lista">
+            <li class="alertas__item" data-estado="critico">
+              <i class="alertas__icono fa-solid fa-broom" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Mantenimiento atrasado · Servidor casero</p>
+                <p class="alertas__texto">Lleva 210 días sin mantenimiento: casi siete meses sin limpiar el polvo.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="critico">
+              <i class="alertas__icono fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Garantías · Servidor casero</p>
+                <p class="alertas__texto">Ninguna de sus 4 piezas tiene ya garantía activa.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="atencion">
+              <i class="alertas__icono fa-solid fa-temperature-high" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Temperatura alta · Portátil de trabajo</p>
+                <p class="alertas__texto">La CPU llega a 88 °C en carga y supera el límite de 85 °C. Revisa la pasta térmica.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="atencion">
+              <i class="alertas__icono fa-solid fa-broom" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Mantenimiento atrasado · Portátil de trabajo</p>
+                <p class="alertas__texto">Lleva 94 días sin limpieza; se recomienda cada 90 días.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="atencion">
+              <i class="alertas__icono fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Garantía vencida · Torre principal</p>
+                <p class="alertas__texto">La garantía de la NZXT Kraken 280mm venció en 11/2026.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+          </ul>
+        </section>
+        <!-- ===== FIN PANEL DE ALERTAS ===== -->
 
         <!-- ===== 3. MONITOR DE EQUIPOS ===== -->
         <section class="monitor">

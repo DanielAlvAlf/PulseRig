@@ -51,9 +51,9 @@
       FICHA DE EQUIPO · Rediseño "hoja de calco"
       Bloques, de arriba abajo:
         1. Cabecera de la ficha: nombre del equipo y botones para añadir datos.
-        2. Resumen: despiece de la torre + panel con el Health Score.
+        2. Resumen: despiece de la torre + panel con el Health Score y sus avisos.
         3. Lista de piezas: los números coinciden con los del despiece.
-        4. Temperaturas (monitor) y bitácora de mantenimiento.
+        4. Temperaturas (monitor) y línea de tiempo del equipo.
       Los colores de estado se ponen con data-estado (ver styles.css, ESTADOS).
     -->
     <main>
@@ -136,7 +136,7 @@
 
                   <circle cx="352" cy="378" r="11"></circle><text class="despiece__num" x="352" y="382">6</text>
                   <text class="despiece__modelo" x="372" y="376">NZXT Kraken 280mm</text>
-                  <text data-estado="atencion" x="372" y="394">caduca en 11/2026</text>
+                  <text data-estado="atencion" x="372" y="394">garantía caducada en 11/2026</text>
                 </g>
               </svg>
             </div>
@@ -170,6 +170,14 @@
                 <span class="tarjeta__fila-etiqueta">Último mantenimiento</span>
                 <span class="tarjeta__fila-valor">hace 12 días</span>
               </div>
+            </div>
+            <!-- Avisos proactivos: lo que baja (o bajará) la nota del equipo -->
+            <div class="avisos">
+              <p class="etiqueta-dato">Avisos</p>
+              <ul>
+                <li data-estado="atencion"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> La garantía de la Kraken venció en 11/2026: −5 puntos.</li>
+                <li data-estado="atencion"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Hace 8 meses que cambiaste la pasta térmica: revísala antes de 04/2027.</li>
+              </ul>
             </div>
           </aside>
         </section>
@@ -246,7 +254,7 @@
             <span class="pieza__num">6</span>
             <div>
               <p class="pieza__nombre">NZXT Kraken 280mm</p>
-              <p class="texto-pequeno">Refrigeración · <span data-estado="atencion">garantía hasta 11/2026, a punto de caducar</span></p>
+              <p class="texto-pequeno">Refrigeración · <span data-estado="atencion">garantía caducada en 11/2026</span></p>
             </div>
             <div class="pieza__acciones">
               <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
@@ -256,7 +264,7 @@
         </section>
         <!-- ===== FIN LISTA DE PIEZAS ===== -->
 
-        <!-- ===== 4. TEMPERATURAS Y BITÁCORA ===== -->
+        <!-- ===== 4. TEMPERATURAS Y LÍNEA DE TIEMPO ===== -->
         <section class="ficha-doble">
 
           <!-- Temperaturas: un canal del monitor por sensor.
@@ -297,18 +305,81 @@
             <p class="texto-pequeno">Lecturas anteriores de ejemplo.</p>
           </div>
 
-          <!-- Bitácora: cada mantenimiento con su fecha -->
+          <!-- Línea de tiempo: todo lo que le ha pasado al equipo, del más reciente
+               al más antiguo (mantenimientos, garantías, temperaturas y cambios).
+               Sirve también de historial al venderlo. Sustituye a la bitácora,
+               que solo tenía los mantenimientos. -->
           <div>
-            <h2>Bitácora de mantenimiento</h2>
-            <div class="bitacora">
-              <div class="bitacora__entrada"><span class="cifra">hace 12 días</span><span>Limpieza general</span></div>
-              <div class="bitacora__entrada"><span class="cifra">hace 2 meses</span><span>Actualización de drivers GPU</span></div>
-              <div class="bitacora__entrada"><span class="cifra">hace 8 meses</span><span>Cambio de pasta térmica</span></div>
-              <div class="bitacora__entrada"><span class="cifra">enero 2025</span><span>Actualización de BIOS</span></div>
-            </div>
+            <h2>Línea de tiempo</h2>
+            <ol class="linea-tiempo">
+              <li class="linea-tiempo__hito" data-estado="sano">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-broom" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">26/11/2026 · hace 12 días</p>
+                  <p class="linea-tiempo__titulo">Limpieza general</p>
+                  <p class="texto-pequeno">Filtros y ventiladores sin polvo. El Health Score sube 6 puntos.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="atencion">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">11/2026</p>
+                  <p class="linea-tiempo__titulo">Vence la garantía de la NZXT Kraken 280mm</p>
+                  <p class="texto-pequeno">Resta 5 puntos mientras siga montada.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">08/10/2026</p>
+                  <p class="linea-tiempo__titulo">Actualización de drivers de la GPU</p>
+                  <p class="texto-pequeno">NVIDIA 566.14.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="atencion">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-temperature-high" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">14/07/2026</p>
+                  <p class="linea-tiempo__titulo">Pico de temperatura en la CPU</p>
+                  <p class="texto-pequeno">84 °C en carga, cerca del límite de 85 °C.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="sano">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">10/04/2026 · hace 8 meses</p>
+                  <p class="linea-tiempo__titulo">Cambio de pasta térmica</p>
+                  <p class="texto-pequeno">Arctic MX-6 en la CPU.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="critico">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">03/2026</p>
+                  <p class="linea-tiempo__titulo">Vencen las garantías de la RAM y la GPU</p>
+                  <p class="texto-pequeno">Resta 10 puntos al Health Score.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">15/01/2025</p>
+                  <p class="linea-tiempo__titulo">Actualización de BIOS</p>
+                  <p class="texto-pequeno">Versión 3040 de ASUS para la B650-A.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">12/03/2024</p>
+                  <p class="linea-tiempo__titulo">Montaje del equipo</p>
+                  <p class="texto-pequeno">Se registran sus 6 componentes con sus garantías.</p>
+                </div>
+              </li>
+            </ol>
           </div>
         </section>
-        <!-- ===== FIN TEMPERATURAS Y BITÁCORA ===== -->
+        <!-- ===== FIN TEMPERATURAS Y LÍNEA DE TIEMPO ===== -->
 
       </div>
     </main>

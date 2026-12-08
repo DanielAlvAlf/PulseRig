@@ -1282,6 +1282,92 @@ select.campo {
   transform: translateX(4px);
 }
 
+/* Panel de alertas: lista única de avisos, de más a menos urgente */
+.alertas {
+  margin-bottom: var(--espacio-xl);
+  border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  overflow: hidden;
+  background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
+}
+
+.alertas__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-xs) var(--espacio-lg);
+  padding: var(--espacio-md) var(--espacio-lg);
+  border-bottom: 1.5px solid var(--hielo);
+}
+
+.alertas__cabecera h2 {
+  font-size: 1.6rem;
+}
+
+.alertas__cabecera h2 i {
+  font-size: 1.2rem;
+  color: var(--atencion);
+}
+
+/* Cada alerta: icono | texto | enlace. El borde izquierdo y el icono
+   toman el color de su data-estado (currentColor) */
+.alertas__item {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: var(--espacio-md);
+  align-items: center;
+  padding: var(--espacio-sm) var(--espacio-lg);
+  border-left: 4px solid currentColor;
+  border-bottom: 1px dashed var(--linea);
+  transition: background-color var(--transicion);
+}
+
+.alertas__item:last-child {
+  border-bottom: none;
+}
+
+/* La primera alerta es la más urgente: lleva el fondo de su color */
+.alertas__item:first-child {
+  background: var(--halo);
+}
+
+.alertas__item:hover {
+  background: rgba(242, 246, 251, 0.06);
+}
+
+.alertas__icono {
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.alertas__item .etiqueta-dato {
+  color: inherit;  /* tipo y equipo en el color del estado */
+}
+
+.alertas__texto {
+  color: var(--hielo);
+  font-size: 0.95rem;
+}
+
+.alertas__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hielo);
+  white-space: nowrap;
+  transition: color var(--transicion), gap var(--transicion);
+}
+
+/* La flecha se separa un poco al pasar el ratón */
+.alertas__enlace:hover {
+  color: var(--sano);
+  gap: var(--espacio-sm);
+}
+
 /* --- detalle-equipo.html ------------------------------------------------
    La ficha reutiliza piezas de la portada: .despiece, .monitor, .pulso y
    data-estado. Aquí solo va lo propio de esta página.
@@ -1434,21 +1520,92 @@ select.campo {
   stroke-dasharray: 4 4;
 }
 
-/* Bitácora de mantenimiento: fecha | tarea */
-.bitacora {
+/* Avisos proactivos dentro del panel de salud */
+.avisos {
+  padding: var(--espacio-sm) var(--espacio-lg) var(--espacio-md);
   border-top: 1.5px solid var(--hielo);
 }
 
-.bitacora__entrada {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: var(--espacio-md);
-  padding: 0.75rem 0;
-  border-bottom: 1px dashed var(--linea);
+.avisos ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-xs);
+  font-size: 0.9rem;
 }
 
-.bitacora__entrada:last-child {
-  border-bottom: none;
+.avisos i {
+  width: 1.2em;
+  text-align: center;
+}
+
+/* Línea de tiempo: un hito por evento, del más reciente al más antiguo.
+   Cada hito es icono | texto, y una raya vertical une un icono con el siguiente */
+.linea-tiempo {
+  border-top: 1.5px solid var(--hielo);
+  padding-top: var(--espacio-md);
+}
+
+.linea-tiempo__hito {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--espacio-md);
+  padding-bottom: var(--espacio-lg);
+}
+
+/* Los hitos sin data-estado (cambios neutros) van en blanco */
+.linea-tiempo__hito:not([data-estado]) {
+  color: var(--hielo);
+}
+
+/* Raya vertical que baja desde el icono hasta el siguiente hito */
+.linea-tiempo__hito::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  border-left: 1.5px dashed var(--linea);
+}
+
+/* El último hito no tiene nada debajo: sin raya */
+.linea-tiempo__hito:last-child::before {
+  display: none;
+}
+
+.linea-tiempo__icono {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: var(--grafito);
+  font-size: 0.9rem;
+  transition: box-shadow var(--transicion);
+}
+
+/* El hito más reciente se rellena de su color: es "lo último" */
+.linea-tiempo__hito:first-child .linea-tiempo__icono {
+  background: currentColor;
+}
+
+.linea-tiempo__hito:first-child .linea-tiempo__icono i {
+  color: var(--grafito);
+}
+
+.linea-tiempo__hito:hover .linea-tiempo__icono {
+  box-shadow: 0 0 0 4px var(--halo, rgba(242, 246, 251, 0.12));
+}
+
+.linea-tiempo__hito .etiqueta-dato {
+  color: inherit;
+}
+
+.linea-tiempo__titulo {
+  font-weight: 600;
+  color: var(--hielo);
 }
 
 /* --- almacen.html ---

@@ -66,8 +66,8 @@
               <h1>Torre principal</h1>
             </div>
             <div class="cabecera-pagina__acciones">
-              <button type="button" class="btn btn-secundario">Añadir mantenimiento</button>
-              <button type="button" class="btn btn-primario">Añadir componente</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Añadir mantenimiento</button>
+              <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta">Añadir componente</button>
             </div>
           </div>
         </div>
@@ -187,8 +187,8 @@
               <p class="texto-pequeno">CPU · <span data-estado="sano">garantía hasta 03/2029</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Mover al almacén</button>
             </div>
           </div>
 
@@ -199,8 +199,8 @@
               <p class="texto-pequeno">RAM · <span data-estado="critico">garantía caducada en 03/2026</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Mover al almacén</button>
             </div>
           </div>
 
@@ -211,8 +211,8 @@
               <p class="texto-pequeno">Placa base · <span data-estado="critico">sin garantía</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Mover al almacén</button>
             </div>
           </div>
 
@@ -223,8 +223,8 @@
               <p class="texto-pequeno">GPU · <span data-estado="critico">garantía caducada en 03/2026</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Mover al almacén</button>
             </div>
           </div>
 
@@ -235,8 +235,8 @@
               <p class="texto-pequeno">Fuente · <span data-estado="sano">garantía hasta 03/2029</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Mover al almacén</button>
             </div>
           </div>
 
@@ -247,8 +247,8 @@
               <p class="texto-pequeno">Refrigeración · <span data-estado="atencion">garantía hasta 11/2026, a punto de caducar</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Mover al almacén</button>
             </div>
           </div>
         </section>
@@ -320,6 +320,22 @@
     </footer>
     <!-- ===== FIN PIE ===== -->
 
+  </div>
+
+  <!-- Aviso de maqueta: lo abren los botones de las funciones que llegarán
+       con PHP en la fase 2 (data-toggle="modal" data-target="#modalMaqueta").
+       Abrir y cerrar la ventana lo hace js/main.js. -->
+  <div class="modal-confirmacion" id="modalMaqueta">
+    <div class="modal-confirmacion__caja">
+      <h3 class="modal-confirmacion__titulo">Función en preparación</h3>
+      <p class="modal-confirmacion__texto">
+        Esta página es una maqueta estática: todavía no guarda ni cambia datos.
+        Esta acción funcionará en la fase 2, con PHP y base de datos.
+      </p>
+      <div class="modal-confirmacion__acciones">
+        <button type="button" class="btn btn-primario" data-dismiss="modal">Entendido</button>
+      </div>
+    </div>
   </div>
 
   <script src="../js/main.js"></script>

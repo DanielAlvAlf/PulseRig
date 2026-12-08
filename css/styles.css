@@ -460,6 +460,17 @@ main {
   font-size: 0.95rem;
 }
 
+/* --- Aviso de maqueta ---
+   Nota visible en formularios y acciones que aún no funcionan (fase 2: PHP) */
+.aviso-maqueta {
+  margin-bottom: var(--espacio-md);
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-left: 3px solid var(--atencion);
+  background: var(--atencion-fondo);
+  font-size: 0.8rem;
+  color: var(--gris-frio);
+}
+
 /* --- Badge de estado --- */
 .badge-estado {
   display: inline-flex;

@@ -53,7 +53,7 @@
             <p class="etiqueta-dato">3 piezas guardadas</p>
             <h1>Mi almacén</h1>
           </div>
-          <a href="#" class="btn btn-primario">+ Añadir componente</a>
+          <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta">+ Añadir componente</button>
         </div>
 
         <div class="rejilla">
@@ -82,8 +82,8 @@
               </div>
             </div>
             <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario">Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Montar en un equipo</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
             </div>
           </article>
 
@@ -111,8 +111,8 @@
               </div>
             </div>
             <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario">Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Montar en un equipo</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
             </div>
           </article>
 
@@ -140,8 +140,8 @@
               </div>
             </div>
             <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario">Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Montar en un equipo</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
             </div>
           </article>
 
@@ -159,6 +159,22 @@
     </footer>
     <!-- ===== FIN PIE ===== -->
 
+  </div>
+
+  <!-- Aviso de maqueta: lo abren los botones de las funciones que llegarán
+       con PHP en la fase 2 (data-toggle="modal" data-target="#modalMaqueta").
+       Abrir y cerrar la ventana lo hace js/main.js. -->
+  <div class="modal-confirmacion" id="modalMaqueta">
+    <div class="modal-confirmacion__caja">
+      <h3 class="modal-confirmacion__titulo">Función en preparación</h3>
+      <p class="modal-confirmacion__texto">
+        Esta página es una maqueta estática: todavía no guarda ni cambia datos.
+        Esta acción funcionará en la fase 2, con PHP y base de datos.
+      </p>
+      <div class="modal-confirmacion__acciones">
+        <button type="button" class="btn btn-primario" data-dismiss="modal">Entendido</button>
+      </div>
+    </div>
   </div>
 
   <script src="../js/main.js"></script>

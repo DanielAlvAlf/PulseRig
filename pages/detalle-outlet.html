@@ -93,8 +93,8 @@
             </div>
 
             <div class="detalle-outlet__acciones">
-              <button type="button" class="btn btn-primario">Contactar con el vendedor</button>
-              <a href="#" class="btn btn-secundario">Editar</a>
+              <a href="mailto:daniel@example.com?subject=PulseRig%20Outlet%3A%20RTX%204070%20Super" class="btn btn-primario">Contactar con el vendedor</a>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Editar</button>
               <button type="button" class="btn btn-critico" data-toggle="modal" data-target="#modalEliminarAnuncio">Eliminar anuncio</button>
             </div>
           </div>
@@ -121,16 +121,31 @@
       <h3 class="modal-confirmacion__titulo">¿Eliminar este anuncio?</h3>
       <p class="modal-confirmacion__texto">
         El anuncio "RTX 4070 Super" dejará de estar visible en el Outlet. Esta acción no se puede deshacer.
+        (En esta maqueta no se borra nada: llegará en la fase 2.)
       </p>
       <div class="modal-confirmacion__acciones">
         <button type="button" class="btn btn-secundario" data-dismiss="modal">Cancelar</button>
-        <button type="button" class="btn btn-critico">Eliminar anuncio</button>
+        <button type="button" class="btn btn-critico" data-dismiss="modal">Eliminar anuncio</button>
       </div>
     </div>
   </div>
 
-  <!-- TODO fase 2: sustituir por lógica real de confirmación/eliminación en servidor.
-       Abrir y cerrar la ventana lo hace js/main.js (data-toggle / data-dismiss). -->
+  <!-- Aviso de maqueta: lo abren los botones de las funciones que llegarán
+       con PHP en la fase 2 (data-toggle="modal" data-target="#modalMaqueta").
+       Abrir y cerrar la ventana lo hace js/main.js. -->
+  <div class="modal-confirmacion" id="modalMaqueta">
+    <div class="modal-confirmacion__caja">
+      <h3 class="modal-confirmacion__titulo">Función en preparación</h3>
+      <p class="modal-confirmacion__texto">
+        Esta página es una maqueta estática: todavía no guarda ni cambia datos.
+        Esta acción funcionará en la fase 2, con PHP y base de datos.
+      </p>
+      <div class="modal-confirmacion__acciones">
+        <button type="button" class="btn btn-primario" data-dismiss="modal">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <script src="../js/main.js"></script>
 </body>
 </html>

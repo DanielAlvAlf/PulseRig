@@ -52,8 +52,13 @@
           <h1>Crear cuenta</h1>
           <p class="pagina-acceso__subtitulo">Registra tu primer equipo en un par de minutos.</p>
 
-          <form action="#">
-            <!-- TODO fase 2: enviar a ... -->
+          <!-- Fase 2: el formulario se enviará por POST a un script PHP.
+               De momento lleva a Mis equipos para poder recorrer la maqueta. -->
+          <form action="equipos.html" method="get">
+            <p class="aviso-maqueta">
+              Maqueta: el formulario no comprueba nada todavía y te lleva a Mis equipos.
+              La validación real llegará en la fase 2, con PHP.
+            </p>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="nombre">Nombre <span class="obligatorio">*</span></label>
               <input class="campo" type="text" id="nombre" name="nombre" required>

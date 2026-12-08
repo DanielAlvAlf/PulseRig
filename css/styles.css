@@ -365,6 +365,13 @@ main {
   color: var(--sano);
 }
 
+/* Iconos de Font Awesome del menú: ancho fijo para que los textos queden alineados */
+.menu-enlaces i {
+  width: 1.2em;
+  margin-right: 0.2rem;
+  text-align: center;
+}
+
 .menu-acceso {
   display: flex;
   align-items: center;
@@ -587,6 +594,7 @@ main {
   border-radius: var(--radio);
   border: 1px solid transparent;
   cursor: pointer;
+  gap: var(--espacio-xs);  /* separa el icono de Font Awesome del texto */
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -667,6 +675,25 @@ main {
 
 .campo:focus {
   border-color: var(--sano);
+}
+
+/* Campo con icono de Font Awesome a la izquierda (login, registro, buscador).
+   Estructura: <div class="campo-con-icono"><i class="fa-solid …"></i><input class="campo"></div> */
+.campo-con-icono {
+  position: relative;
+}
+
+.campo-con-icono i {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gris-frio);
+  pointer-events: none;  /* el clic pasa al campo */
+}
+
+.campo-con-icono .campo {
+  padding-left: 2.4rem;  /* sitio para el icono */
 }
 
 select.campo {
@@ -1152,7 +1179,7 @@ select.campo {
    data-estado. Aquí solo va lo propio de esta página.
    ------------------------------------------------------------------------ */
 .enlace-volver {
-  display: inline-flex;
+  display: inline-flex;  /* gap separa el icono de la flecha del texto */
   align-items: center;
   gap: var(--espacio-xs);
   color: var(--gris-frio);

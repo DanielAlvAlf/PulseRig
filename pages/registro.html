@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -26,19 +28,19 @@
           PulseRig
         </a>
         <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-          &#9776;
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="../index.html">Inicio</a></li>
-            <li><a href="equipos.html">Mis equipos</a></li>
-            <li><a href="almacen.html">Almacén</a></li>
-            <li><a href="outlet.html">Outlet</a></li>
-            <li><a href="estadisticas.html">Estadísticas</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+            <li><a href="equipos.html"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+            <li><a href="almacen.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+            <li><a href="outlet.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+            <li><a href="estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
-            <a href="login.html" class="btn btn-secundario">Entrar</a>
-            <a href="registro.html" class="btn btn-primario" aria-current="page">Registro</a>
+            <a href="login.html" class="btn btn-secundario"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Entrar</a>
+            <a href="registro.html" class="btn btn-primario" aria-current="page"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Registro</a>
           </div>
         </nav>
       </div>
@@ -61,24 +63,36 @@
             </p>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="nombre">Nombre <span class="obligatorio">*</span></label>
-              <input class="campo" type="text" id="nombre" name="nombre" required>
+              <div class="campo-con-icono">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                <input class="campo" type="text" id="nombre" name="nombre" required>
+              </div>
             </div>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="email">Correo electrónico <span class="obligatorio">*</span></label>
-              <input class="campo" type="email" id="email" name="email" required>
+              <div class="campo-con-icono">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <input class="campo" type="email" id="email" name="email" required>
+              </div>
             </div>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="password">Contraseña <span class="obligatorio">*</span></label>
-              <input class="campo" type="password" id="password" name="password" required>
+              <div class="campo-con-icono">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input class="campo" type="password" id="password" name="password" required>
+              </div>
             </div>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="password2">Repite la contraseña <span class="obligatorio">*</span></label>
-              <input class="campo" type="password" id="password2" name="password2" required>
+              <div class="campo-con-icono">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input class="campo" type="password" id="password2" name="password2" required>
+              </div>
             </div>
 
             <div class="acciones-formulario">
               <a href="../index.html" class="btn btn-secundario">Cancelar</a>
-              <button type="submit" class="btn btn-primario">Crear cuenta</button>
+              <button type="submit" class="btn btn-primario"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Crear cuenta</button>
             </div>
           </form>
 

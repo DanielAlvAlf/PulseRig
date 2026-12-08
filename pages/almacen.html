@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -26,19 +28,19 @@
           PulseRig
         </a>
         <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-          &#9776;
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="../index.html">Inicio</a></li>
-            <li><a href="equipos.html">Mis equipos</a></li>
-            <li><a href="almacen.html" aria-current="page">Almacén</a></li>
-            <li><a href="outlet.html">Outlet</a></li>
-            <li><a href="estadisticas.html">Estadísticas</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+            <li><a href="equipos.html"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+            <li><a href="almacen.html" aria-current="page"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+            <li><a href="outlet.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+            <li><a href="estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
             <span class="menu-saludo">Hola, Daniel</span>
-            <a href="../index.html" class="btn btn-secundario">Cerrar sesión</a>
+            <a href="../index.html" class="btn btn-secundario"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -53,7 +55,7 @@
             <p class="etiqueta-dato">3 piezas guardadas</p>
             <h1>Mi almacén</h1>
           </div>
-          <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta">+ Añadir componente</button>
+          <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir componente</button>
         </div>
 
         <div class="rejilla">
@@ -82,8 +84,8 @@
               </div>
             </div>
             <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar en un equipo</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
             </div>
           </article>
 
@@ -111,8 +113,8 @@
               </div>
             </div>
             <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar en un equipo</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
             </div>
           </article>
 
@@ -140,8 +142,8 @@
               </div>
             </div>
             <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta">Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar en un equipo</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
             </div>
           </article>
 

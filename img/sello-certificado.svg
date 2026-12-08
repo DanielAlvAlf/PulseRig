@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PulseRig · Sello del certificado de estado
+  Dibujo propio (SVG hecho para este proyecto, sin derechos de terceros).
+  Se usa como imagen de fondo con background-size: contain.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#6BE0B0" stroke-width="2">
+  <!-- Doble aro del sello -->
+  <circle cx="100" cy="100" r="94"/>
+  <circle cx="100" cy="100" r="72" stroke-dasharray="4 4"/>
+  <!-- Texto circular -->
+  <defs>
+    <path id="aro" d="M100 100 m-83 0 a83 83 0 1 1 166 0 a83 83 0 1 1 -166 0"/>
+  </defs>
+  <text fill="#6BE0B0" stroke="none" font-family="monospace" font-size="13" letter-spacing="3">
+    <textPath href="#aro">PULSERIG · CERTIFICADO DE ESTADO · VERIFICADO ·</textPath>
+  </text>
+  <!-- Pulso en el centro, igual que el logo -->
+  <path d="M48 104h26l8-22 12 44 8-22h50" stroke-width="4" stroke-linejoin="round"/>
+</svg>

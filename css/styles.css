@@ -884,6 +884,29 @@ select.campo {
   padding: var(--espacio-seccion) 0 var(--espacio-xl);
 }
 
+/* Portada con imagen de fondo: plano de una placa base (img/portada-plano.svg,
+   dibujo propio) que queda detrás del título. Lleva dos capas; la primera
+   se pinta encima:
+     1. Degradado lineal con el azul del fondo (--grafito: #163E73 =
+        rgb 22, 62, 115): deja ver el plano a la izquierda y lo tapa a la
+        derecha, donde va el despiece, para que no se mezclen los dibujos.
+     2. La imagen, que con background-size: cover llena la caja sin deformarse.
+   El título lleva text-shadow (.portada h1) para leerse sobre las líneas. */
+.portada {
+  margin-top: var(--espacio-md);
+  padding-left: var(--espacio-xl);
+  padding-right: var(--espacio-xl);
+  border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  background-image:
+    linear-gradient(100deg, rgba(22, 62, 115, 0.2) 0%, rgba(22, 62, 115, 0.6) 40%, var(--grafito) 62%),
+    url("../img/portada-plano.svg");
+  background-size: auto, cover;  /* un valor por capa: degradado | imagen */
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: var(--sombra-panel);
+}
+
 .hero__descripcion {
   margin-top: var(--espacio-lg);
   font-size: 1.15rem;

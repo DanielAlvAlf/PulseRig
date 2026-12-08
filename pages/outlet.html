@@ -7,34 +7,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <div class="contenido">
 
-    <!-- ===== CABECERA ===== -->
+    <!-- ===== CABECERA =====
+         Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+         Solo cambian aria-current (página actual) y la zona de acceso:
+         sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
     <header class="menu-principal">
       <div class="contenedor">
         <a href="../index.html" class="marca">
+          <!-- Logo: sello redondo con un pulso que se mueve -->
           <span class="marca__sello" data-estado="sano">
             <svg viewBox="0 0 22 14" aria-hidden="true"><path class="pulso pulso--logo" d="M0 7h6l2-5 3 10 2-5h9"></path></svg>
           </span>
           PulseRig
         </a>
         <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-          &#9776;
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="equipos.html">Mis equipos</a></li>
-            <li><a href="almacen.html">Almacén</a></li>
-            <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="outlet.html" aria-current="page">Outlet</a></li>
-            <li><a href="estadisticas.html">Estadísticas</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+            <li><a href="equipos.html"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+            <li><a href="almacen.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+            <li><a href="outlet.html" aria-current="page"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+            <li><a href="estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
             <span class="menu-saludo">Hola, Daniel</span>
-            <a href="../index.html" class="btn btn-secundario">Cerrar sesión</a>
+            <a href="../index.html" class="btn btn-secundario"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -49,26 +55,30 @@
             <p class="etiqueta-dato">Componentes de segunda mano puestos en venta por los usuarios</p>
             <h1>Outlet</h1>
           </div>
-          <a href="#" class="btn btn-primario">Publicar componente</a>
+          <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar componente</button>
         </div>
 
         <div class="buscador">
           <div class="buscador__campo">
             <label class="etiqueta-campo" for="buscar">Buscar</label>
-            <input class="campo" type="search" id="buscar" name="buscar" placeholder="Nombre, marca o modelo…">
+            <div class="campo-con-icono">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input class="campo" type="search" id="buscar" name="buscar" placeholder="Nombre, marca o modelo…">
+            </div>
           </div>
           <div class="filtros__toggle">
             <button type="button" class="btn btn-secundario" data-toggle="collapse" data-target="#panelFiltros" aria-expanded="false" aria-controls="panelFiltros">
-              Filtrar
+              <i class="fa-solid fa-filter" aria-hidden="true"></i> Filtrar
             </button>
           </div>
         </div>
 
-        <div class="catalogo__layout">
+        <div class="outlet__layout">
 
-          <aside class="catalogo__filtros">
-            <form class="filtros__panel collapse" id="panelFiltros" action="#">
-              <!-- TODO fase 2: enviar a ... -->
+          <aside class="outlet__filtros">
+            <!-- Fase 2: los filtros se aplicarán en PHP; ahora recargan la página -->
+            <form class="filtros__panel collapse" id="panelFiltros" action="outlet.html" method="get">
+              <p class="aviso-maqueta">Maqueta: los filtros todavía no cambian los resultados.</p>
               <div class="grupo-campo">
                 <label class="etiqueta-campo" for="filtro-tipo">Tipo</label>
                 <select class="campo" id="filtro-tipo" name="tipo">
@@ -102,14 +112,14 @@
                 <label class="etiqueta-campo" for="filtro-precio-max">Precio máximo</label>
                 <input class="campo" type="number" id="filtro-precio-max" name="precio_max" min="0" step="1" placeholder="600">
               </div>
-              <button type="submit" class="btn btn-primario btn-ancho-completo">Aplicar filtros</button>
+              <button type="submit" class="btn btn-primario btn-ancho-completo"><i class="fa-solid fa-filter" aria-hidden="true"></i> Aplicar filtros</button>
             </form>
           </aside>
 
-          <div class="catalogo__resultados">
+          <div class="outlet__resultados">
             <div class="rejilla">
 
-              <article class="tarjeta tarjeta--estado-atencion">
+              <article class="tarjeta tarjeta--anuncio tarjeta--estado-atencion">
                 <a href="detalle-outlet.html">
                   <div class="sin-imagen" style="margin-bottom: var(--espacio-md);"><span>Sin imagen</span></div>
                 </a>
@@ -135,7 +145,67 @@
                   </div>
                 </div>
                 <div class="tarjeta__acciones">
-                  <a href="detalle-outlet.html" class="btn btn-secundario">Ver anuncio</a>
+                  <a href="detalle-outlet.html" class="btn btn-secundario"><i class="fa-solid fa-eye" aria-hidden="true"></i> Ver anuncio</a>
+                </div>
+              </article>
+
+              <article class="tarjeta tarjeta--anuncio tarjeta--estado-sano">
+                <a href="detalle-outlet.html">
+                  <div class="sin-imagen" style="margin-bottom: var(--espacio-md);"><span>Sin imagen</span></div>
+                </a>
+                <div class="tarjeta__cabecera">
+                  <div class="tarjeta__cabecera-titulos">
+                    <h3><a href="detalle-outlet.html">16 GB DDR4 3200</a></h3>
+                    <p class="texto-pequeno">RAM</p>
+                  </div>
+                  <span class="badge-estado badge-sano">Sano</span>
+                </div>
+                <div class="tarjeta__cuerpo">
+                  <div class="tarjeta__fila">
+                    <span class="tarjeta__fila-etiqueta">Precio</span>
+                    <span class="tarjeta__fila-valor cifra">35 €</span>
+                  </div>
+                  <div class="tarjeta__fila">
+                    <span class="tarjeta__fila-etiqueta">Garantía restante</span>
+                    <span class="tarjeta__fila-valor cifra">1 año</span>
+                  </div>
+                  <div class="tarjeta__fila">
+                    <span class="tarjeta__fila-etiqueta">Publicado</span>
+                    <span class="tarjeta__fila-valor cifra">hace 1 semana</span>
+                  </div>
+                </div>
+                <div class="tarjeta__acciones">
+                  <a href="detalle-outlet.html" class="btn btn-secundario"><i class="fa-solid fa-eye" aria-hidden="true"></i> Ver anuncio</a>
+                </div>
+              </article>
+
+              <article class="tarjeta tarjeta--anuncio tarjeta--estado-critico">
+                <a href="detalle-outlet.html">
+                  <div class="sin-imagen" style="margin-bottom: var(--espacio-md);"><span>Sin imagen</span></div>
+                </a>
+                <div class="tarjeta__cabecera">
+                  <div class="tarjeta__cabecera-titulos">
+                    <h3><a href="detalle-outlet.html">Fuente 650W</a></h3>
+                    <p class="texto-pequeno">Fuente de alimentación</p>
+                  </div>
+                  <span class="badge-estado badge-critico">Crítico</span>
+                </div>
+                <div class="tarjeta__cuerpo">
+                  <div class="tarjeta__fila">
+                    <span class="tarjeta__fila-etiqueta">Precio</span>
+                    <span class="tarjeta__fila-valor cifra">25 €</span>
+                  </div>
+                  <div class="tarjeta__fila">
+                    <span class="tarjeta__fila-etiqueta">Garantía restante</span>
+                    <span class="tarjeta__fila-valor cifra">Sin garantía</span>
+                  </div>
+                  <div class="tarjeta__fila">
+                    <span class="tarjeta__fila-etiqueta">Publicado</span>
+                    <span class="tarjeta__fila-valor cifra">hace 2 semanas</span>
+                  </div>
+                </div>
+                <div class="tarjeta__acciones">
+                  <a href="detalle-outlet.html" class="btn btn-secundario"><i class="fa-solid fa-eye" aria-hidden="true"></i> Ver anuncio</a>
                 </div>
               </article>
 
@@ -156,6 +226,22 @@
     </footer>
     <!-- ===== FIN PIE ===== -->
 
+  </div>
+
+  <!-- Aviso de maqueta: lo abren los botones de las funciones que llegarán
+       con PHP en la fase 2 (data-toggle="modal" data-target="#modalMaqueta").
+       Abrir y cerrar la ventana lo hace js/main.js. -->
+  <div class="modal-confirmacion" id="modalMaqueta">
+    <div class="modal-confirmacion__caja">
+      <h3 class="modal-confirmacion__titulo">Función en preparación</h3>
+      <p class="modal-confirmacion__texto">
+        Esta página es una maqueta estática: todavía no guarda ni cambia datos.
+        Esta acción funcionará en la fase 2, con PHP y base de datos.
+      </p>
+      <div class="modal-confirmacion__acciones">
+        <button type="button" class="btn btn-primario" data-dismiss="modal">Entendido</button>
+      </div>
+    </div>
   </div>
 
   <script src="../js/main.js"></script>

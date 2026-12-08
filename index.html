@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fuentes del rediseño: Barlow Condensed (títulos), Barlow (texto) y Space Mono (datos) -->
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <!--
@@ -23,7 +25,10 @@
 -->
 <body>
 
-  <!-- ===== CABECERA ===== -->
+  <!-- ===== CABECERA =====
+       Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+       Solo cambian aria-current (página actual) y la zona de acceso:
+       sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
   <header class="menu-principal">
     <div class="contenedor">
       <a href="index.html" class="marca">
@@ -34,16 +39,19 @@
         PulseRig
       </a>
       <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-        &#9776;
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
       <nav class="menu-grupo collapse" id="menuPrincipal">
         <ul class="menu-enlaces">
-          <li><a href="pages/catalogo.html">Catálogo</a></li>
-          <li><a href="pages/outlet.html">Outlet</a></li>
+          <li><a href="index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+          <li><a href="pages/equipos.html"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+          <li><a href="pages/almacen.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+          <li><a href="pages/outlet.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+          <li><a href="pages/estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
         </ul>
         <div class="menu-acceso">
-          <a href="pages/login.html" class="btn btn-secundario">Login</a>
-          <a href="pages/registro.html" class="btn btn-primario">Registro</a>
+          <a href="pages/login.html" class="btn btn-secundario"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Entrar</a>
+          <a href="pages/registro.html" class="btn btn-primario"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Registro</a>
         </div>
       </nav>
     </div>
@@ -54,7 +62,7 @@
     <div class="contenedor">
 
       <!-- ===== 1. HERO ===== -->
-      <section class="hero">
+      <section class="hero portada">
         <div class="hero__texto">
           <p class="etiqueta-dato">Hoja 1 de 1 · Inventario de hardware</p>
           <h1>Conoce cada pieza de tu equipo</h1>
@@ -63,8 +71,8 @@
             temperaturas y mantenimientos, y te da el pulso de cada equipo en un Health Score de 0 a 100.
           </p>
           <div class="hero__acciones">
-            <a href="pages/registro.html" class="btn btn-primario">Dibujar mi primer equipo</a>
-            <a href="pages/catalogo.html" class="btn btn-secundario">Ver catálogo</a>
+            <a href="pages/registro.html" class="btn btn-primario"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Dibujar mi primer equipo</a>
+            <a href="pages/outlet.html" class="btn btn-secundario"><i class="fa-solid fa-tags" aria-hidden="true"></i> Ver el Outlet</a>
           </div>
         </div>
 
@@ -237,8 +245,8 @@
           </article>
           <article class="funcion">
             <p class="etiqueta-dato">Comprar y vender</p>
-            <h3>Catálogo y Outlet</h3>
-            <p class="texto-secundario">Consulta piezas antes de comprar y vende las que sobran con la ficha ya rellenada.</p>
+            <h3>Outlet con certificado</h3>
+            <p class="texto-secundario">Vende las piezas que sobran con su Health Score real: el comprador ve su historial.</p>
           </article>
         </div>
       </section>

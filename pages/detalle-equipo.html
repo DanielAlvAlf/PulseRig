@@ -7,34 +7,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <div class="contenido">
 
-    <!-- ===== CABECERA ===== -->
+    <!-- ===== CABECERA =====
+         Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+         Solo cambian aria-current (página actual) y la zona de acceso:
+         sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
     <header class="menu-principal">
       <div class="contenedor">
         <a href="../index.html" class="marca">
+          <!-- Logo: sello redondo con un pulso que se mueve -->
           <span class="marca__sello" data-estado="sano">
             <svg viewBox="0 0 22 14" aria-hidden="true"><path class="pulso pulso--logo" d="M0 7h6l2-5 3 10 2-5h9"></path></svg>
           </span>
           PulseRig
         </a>
         <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-          &#9776;
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="equipos.html" aria-current="page">Mis equipos</a></li>
-            <li><a href="almacen.html">Almacén</a></li>
-            <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="outlet.html">Outlet</a></li>
-            <li><a href="estadisticas.html">Estadísticas</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+            <li><a href="equipos.html" aria-current="page"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+            <li><a href="almacen.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+            <li><a href="outlet.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+            <li><a href="estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
             <span class="menu-saludo">Hola, Daniel</span>
-            <a href="../index.html" class="btn btn-secundario">Cerrar sesión</a>
+            <a href="../index.html" class="btn btn-secundario"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -45,9 +51,9 @@
       FICHA DE EQUIPO · Rediseño "hoja de calco"
       Bloques, de arriba abajo:
         1. Cabecera de la ficha: nombre del equipo y botones para añadir datos.
-        2. Resumen: despiece de la torre + panel con el Health Score.
+        2. Resumen: despiece de la torre + panel con el Health Score y sus avisos.
         3. Lista de piezas: los números coinciden con los del despiece.
-        4. Temperaturas (monitor) y bitácora de mantenimiento.
+        4. Temperaturas (monitor) y línea de tiempo del equipo.
       Los colores de estado se ponen con data-estado (ver styles.css, ESTADOS).
     -->
     <main>
@@ -55,15 +61,15 @@
 
         <!-- ===== 1. CABECERA DE LA FICHA ===== -->
         <div>
-          <a href="equipos.html" class="enlace-volver">&larr; Mis equipos</a>
+          <a href="equipos.html" class="enlace-volver"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Mis equipos</a>
           <div class="cabecera-pagina">
             <div>
               <p class="etiqueta-dato">Plano PR-0001 · Torre · montada en 03/2024</p>
               <h1>Torre principal</h1>
             </div>
             <div class="cabecera-pagina__acciones">
-              <button type="button" class="btn btn-secundario">Añadir mantenimiento</button>
-              <button type="button" class="btn btn-primario">Añadir componente</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Añadir mantenimiento</button>
+              <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir componente</button>
             </div>
           </div>
         </div>
@@ -130,7 +136,7 @@
 
                   <circle cx="352" cy="378" r="11"></circle><text class="despiece__num" x="352" y="382">6</text>
                   <text class="despiece__modelo" x="372" y="376">NZXT Kraken 280mm</text>
-                  <text data-estado="atencion" x="372" y="394">caduca en 11/2026</text>
+                  <text data-estado="atencion" x="372" y="394">garantía caducada en 11/2026</text>
                 </g>
               </svg>
             </div>
@@ -165,6 +171,14 @@
                 <span class="tarjeta__fila-valor">hace 12 días</span>
               </div>
             </div>
+            <!-- Avisos proactivos: lo que baja (o bajará) la nota del equipo -->
+            <div class="avisos">
+              <p class="etiqueta-dato">Avisos</p>
+              <ul>
+                <li data-estado="atencion"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> La garantía de la Kraken venció en 11/2026: −5 puntos.</li>
+                <li data-estado="atencion"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Hace 8 meses que cambiaste la pasta térmica: revísala antes de 04/2027.</li>
+              </ul>
+            </div>
           </aside>
         </section>
         <!-- ===== FIN RESUMEN ===== -->
@@ -183,8 +197,8 @@
               <p class="texto-pequeno">CPU · <span data-estado="sano">garantía hasta 03/2029</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Mover al almacén</button>
             </div>
           </div>
 
@@ -195,8 +209,8 @@
               <p class="texto-pequeno">RAM · <span data-estado="critico">garantía caducada en 03/2026</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Mover al almacén</button>
             </div>
           </div>
 
@@ -207,8 +221,8 @@
               <p class="texto-pequeno">Placa base · <span data-estado="critico">sin garantía</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Mover al almacén</button>
             </div>
           </div>
 
@@ -219,8 +233,8 @@
               <p class="texto-pequeno">GPU · <span data-estado="critico">garantía caducada en 03/2026</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Mover al almacén</button>
             </div>
           </div>
 
@@ -231,8 +245,8 @@
               <p class="texto-pequeno">Fuente · <span data-estado="sano">garantía hasta 03/2029</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Mover al almacén</button>
             </div>
           </div>
 
@@ -240,17 +254,17 @@
             <span class="pieza__num">6</span>
             <div>
               <p class="pieza__nombre">NZXT Kraken 280mm</p>
-              <p class="texto-pequeno">Refrigeración · <span data-estado="atencion">garantía hasta 11/2026, a punto de caducar</span></p>
+              <p class="texto-pequeno">Refrigeración · <span data-estado="atencion">garantía caducada en 11/2026</span></p>
             </div>
             <div class="pieza__acciones">
-              <button type="button" class="btn btn-secundario">Publicar en Outlet</button>
-              <button type="button" class="btn btn-secundario">Mover al almacén</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
+              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Mover al almacén</button>
             </div>
           </div>
         </section>
         <!-- ===== FIN LISTA DE PIEZAS ===== -->
 
-        <!-- ===== 4. TEMPERATURAS Y BITÁCORA ===== -->
+        <!-- ===== 4. TEMPERATURAS Y LÍNEA DE TIEMPO ===== -->
         <section class="ficha-doble">
 
           <!-- Temperaturas: un canal del monitor por sensor.
@@ -291,18 +305,81 @@
             <p class="texto-pequeno">Lecturas anteriores de ejemplo.</p>
           </div>
 
-          <!-- Bitácora: cada mantenimiento con su fecha -->
+          <!-- Línea de tiempo: todo lo que le ha pasado al equipo, del más reciente
+               al más antiguo (mantenimientos, garantías, temperaturas y cambios).
+               Sirve también de historial al venderlo. Sustituye a la bitácora,
+               que solo tenía los mantenimientos. -->
           <div>
-            <h2>Bitácora de mantenimiento</h2>
-            <div class="bitacora">
-              <div class="bitacora__entrada"><span class="cifra">hace 12 días</span><span>Limpieza general</span></div>
-              <div class="bitacora__entrada"><span class="cifra">hace 2 meses</span><span>Actualización de drivers GPU</span></div>
-              <div class="bitacora__entrada"><span class="cifra">hace 8 meses</span><span>Cambio de pasta térmica</span></div>
-              <div class="bitacora__entrada"><span class="cifra">enero 2025</span><span>Actualización de BIOS</span></div>
-            </div>
+            <h2>Línea de tiempo</h2>
+            <ol class="linea-tiempo">
+              <li class="linea-tiempo__hito" data-estado="sano">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-broom" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">26/11/2026 · hace 12 días</p>
+                  <p class="linea-tiempo__titulo">Limpieza general</p>
+                  <p class="texto-pequeno">Filtros y ventiladores sin polvo. El Health Score sube 6 puntos.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="atencion">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">11/2026</p>
+                  <p class="linea-tiempo__titulo">Vence la garantía de la NZXT Kraken 280mm</p>
+                  <p class="texto-pequeno">Resta 5 puntos mientras siga montada.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">08/10/2026</p>
+                  <p class="linea-tiempo__titulo">Actualización de drivers de la GPU</p>
+                  <p class="texto-pequeno">NVIDIA 566.14.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="atencion">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-temperature-high" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">14/07/2026</p>
+                  <p class="linea-tiempo__titulo">Pico de temperatura en la CPU</p>
+                  <p class="texto-pequeno">84 °C en carga, cerca del límite de 85 °C.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="sano">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">10/04/2026 · hace 8 meses</p>
+                  <p class="linea-tiempo__titulo">Cambio de pasta térmica</p>
+                  <p class="texto-pequeno">Arctic MX-6 en la CPU.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito" data-estado="critico">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">03/2026</p>
+                  <p class="linea-tiempo__titulo">Vencen las garantías de la RAM y la GPU</p>
+                  <p class="texto-pequeno">Resta 10 puntos al Health Score.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">15/01/2025</p>
+                  <p class="linea-tiempo__titulo">Actualización de BIOS</p>
+                  <p class="texto-pequeno">Versión 3040 de ASUS para la B650-A.</p>
+                </div>
+              </li>
+              <li class="linea-tiempo__hito">
+                <span class="linea-tiempo__icono"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+                <div>
+                  <p class="etiqueta-dato">12/03/2024</p>
+                  <p class="linea-tiempo__titulo">Montaje del equipo</p>
+                  <p class="texto-pequeno">Se registran sus 6 componentes con sus garantías.</p>
+                </div>
+              </li>
+            </ol>
           </div>
         </section>
-        <!-- ===== FIN TEMPERATURAS Y BITÁCORA ===== -->
+        <!-- ===== FIN TEMPERATURAS Y LÍNEA DE TIEMPO ===== -->
 
       </div>
     </main>
@@ -316,6 +393,22 @@
     </footer>
     <!-- ===== FIN PIE ===== -->
 
+  </div>
+
+  <!-- Aviso de maqueta: lo abren los botones de las funciones que llegarán
+       con PHP en la fase 2 (data-toggle="modal" data-target="#modalMaqueta").
+       Abrir y cerrar la ventana lo hace js/main.js. -->
+  <div class="modal-confirmacion" id="modalMaqueta">
+    <div class="modal-confirmacion__caja">
+      <h3 class="modal-confirmacion__titulo">Función en preparación</h3>
+      <p class="modal-confirmacion__texto">
+        Esta página es una maqueta estática: todavía no guarda ni cambia datos.
+        Esta acción funcionará en la fase 2, con PHP y base de datos.
+      </p>
+      <div class="modal-confirmacion__acciones">
+        <button type="button" class="btn btn-primario" data-dismiss="modal">Entendido</button>
+      </div>
+    </div>
   </div>
 
   <script src="../js/main.js"></script>

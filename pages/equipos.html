@@ -7,34 +7,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <div class="contenido">
 
-    <!-- ===== CABECERA ===== -->
+    <!-- ===== CABECERA =====
+         Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+         Solo cambian aria-current (página actual) y la zona de acceso:
+         sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
     <header class="menu-principal">
       <div class="contenedor">
         <a href="../index.html" class="marca">
+          <!-- Logo: sello redondo con un pulso que se mueve -->
           <span class="marca__sello" data-estado="sano">
             <svg viewBox="0 0 22 14" aria-hidden="true"><path class="pulso pulso--logo" d="M0 7h6l2-5 3 10 2-5h9"></path></svg>
           </span>
           PulseRig
         </a>
         <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-          &#9776;
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="equipos.html" aria-current="page">Mis equipos</a></li>
-            <li><a href="almacen.html">Almacén</a></li>
-            <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="outlet.html">Outlet</a></li>
-            <li><a href="estadisticas.html">Estadísticas</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+            <li><a href="equipos.html" aria-current="page"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+            <li><a href="almacen.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+            <li><a href="outlet.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+            <li><a href="estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
             <span class="menu-saludo">Hola, Daniel</span>
-            <a href="../index.html" class="btn btn-secundario">Cerrar sesión</a>
+            <a href="../index.html" class="btn btn-secundario"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -45,7 +51,7 @@
       MIS EQUIPOS · Rediseño "hoja de calco"
       Bloques, de arriba abajo:
         1. Cabecera: título y botón para añadir un equipo.
-        2. Aviso con los equipos que necesitan atención.
+        2. Panel de alertas: lista única de mantenimientos, garantías y temperaturas.
         3. Monitor: un canal por equipo, ordenados de peor a mejor Health Score.
            Cada canal enlaza a la ficha del equipo.
       Los colores de estado se ponen con data-estado (ver styles.css, ESTADOS).
@@ -59,17 +65,63 @@
             <p class="etiqueta-dato">Inventario · 3 equipos · actualizado hace 2 h</p>
             <h1>Mis equipos</h1>
           </div>
-          <a href="#" class="btn btn-primario">+ Nuevo equipo</a>
+          <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo equipo</button>
         </div>
 
-        <!-- ===== 2. AVISO ===== -->
-        <div class="alerta alerta--critica">
-          <span class="latido" data-estado="critico">●</span>
-          <div>
-            <p class="alerta__titulo">2 equipos necesitan atención</p>
-            <p class="alerta__texto">Servidor casero lleva 210 días sin mantenimiento y Portátil de trabajo lleva 94 días. Están arriba del todo.</p>
+        <!-- ===== 2. PANEL DE ALERTAS =====
+             Lista única con todo lo que necesita atención en tus equipos:
+             mantenimientos atrasados, garantías y temperaturas altas.
+             Va de más a menos urgente; la primera se destaca con :first-child.
+             Cada alerta enlaza a la ficha del equipo. Datos de ejemplo. -->
+        <section class="alertas">
+          <div class="alertas__cabecera">
+            <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Alertas</h2>
+            <p class="etiqueta-dato">5 avisos · <span data-estado="critico">2 críticos</span> · <span data-estado="atencion">3 de atención</span></p>
           </div>
-        </div>
+          <ul class="alertas__lista">
+            <li class="alertas__item" data-estado="critico">
+              <i class="alertas__icono fa-solid fa-broom" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Mantenimiento atrasado · Servidor casero</p>
+                <p class="alertas__texto">Lleva 210 días sin mantenimiento: casi siete meses sin limpiar el polvo.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="critico">
+              <i class="alertas__icono fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Garantías · Servidor casero</p>
+                <p class="alertas__texto">Ninguna de sus 4 piezas tiene ya garantía activa.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="atencion">
+              <i class="alertas__icono fa-solid fa-temperature-high" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Temperatura alta · Portátil de trabajo</p>
+                <p class="alertas__texto">La CPU llega a 88 °C en carga y supera el límite de 85 °C. Revisa la pasta térmica.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="atencion">
+              <i class="alertas__icono fa-solid fa-broom" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Mantenimiento atrasado · Portátil de trabajo</p>
+                <p class="alertas__texto">Lleva 94 días sin limpieza; se recomienda cada 90 días.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="alertas__item" data-estado="atencion">
+              <i class="alertas__icono fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <div>
+                <p class="etiqueta-dato">Garantía vencida · Torre principal</p>
+                <p class="alertas__texto">La garantía de la NZXT Kraken 280mm venció en 11/2026.</p>
+              </div>
+              <a href="detalle-equipo.html" class="alertas__enlace">Ver equipo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+          </ul>
+        </section>
+        <!-- ===== FIN PANEL DE ALERTAS ===== -->
 
         <!-- ===== 3. MONITOR DE EQUIPOS ===== -->
         <section class="monitor">
@@ -174,6 +226,22 @@
     </footer>
     <!-- ===== FIN PIE ===== -->
 
+  </div>
+
+  <!-- Aviso de maqueta: lo abren los botones de las funciones que llegarán
+       con PHP en la fase 2 (data-toggle="modal" data-target="#modalMaqueta").
+       Abrir y cerrar la ventana lo hace js/main.js. -->
+  <div class="modal-confirmacion" id="modalMaqueta">
+    <div class="modal-confirmacion__caja">
+      <h3 class="modal-confirmacion__titulo">Función en preparación</h3>
+      <p class="modal-confirmacion__texto">
+        Esta página es una maqueta estática: todavía no guarda ni cambia datos.
+        Esta acción funcionará en la fase 2, con PHP y base de datos.
+      </p>
+      <div class="modal-confirmacion__acciones">
+        <button type="button" class="btn btn-primario" data-dismiss="modal">Entendido</button>
+      </div>
+    </div>
   </div>
 
   <script src="../js/main.js"></script>

@@ -7,31 +7,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <div class="contenido">
 
-    <!-- ===== CABECERA ===== -->
+    <!-- ===== CABECERA =====
+         Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+         Solo cambian aria-current (página actual) y la zona de acceso:
+         sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
     <header class="menu-principal">
       <div class="contenedor">
         <a href="../index.html" class="marca">
+          <!-- Logo: sello redondo con un pulso que se mueve -->
           <span class="marca__sello" data-estado="sano">
             <svg viewBox="0 0 22 14" aria-hidden="true"><path class="pulso pulso--logo" d="M0 7h6l2-5 3 10 2-5h9"></path></svg>
           </span>
           PulseRig
         </a>
         <button class="menu-toggle" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
-          &#9776;
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="outlet.html">Outlet</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+            <li><a href="equipos.html"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Mis equipos</a></li>
+            <li><a href="almacen.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Almacén</a></li>
+            <li><a href="outlet.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Outlet</a></li>
+            <li><a href="estadisticas.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
-            <a href="login.html" class="btn btn-secundario" aria-current="page">Login</a>
-            <a href="registro.html" class="btn btn-primario">Registro</a>
+            <a href="login.html" class="btn btn-secundario" aria-current="page"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Entrar</a>
+            <a href="registro.html" class="btn btn-primario"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Registro</a>
           </div>
         </nav>
       </div>
@@ -45,20 +54,31 @@
           <h1>Iniciar sesión</h1>
           <p class="pagina-acceso__subtitulo">Accede a tus equipos, tu almacén y tus anuncios del Outlet.</p>
 
-          <form action="#">
-            <!-- TODO fase 2: enviar a ... -->
+          <!-- Fase 2: el formulario se enviará por POST a un script PHP.
+               De momento lleva a Mis equipos para poder recorrer la maqueta. -->
+          <form action="equipos.html" method="get">
+            <p class="aviso-maqueta">
+              Maqueta: el formulario no comprueba nada todavía y te lleva a Mis equipos.
+              La validación real llegará en la fase 2, con PHP.
+            </p>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="email">Correo electrónico <span class="obligatorio">*</span></label>
-              <input class="campo" type="email" id="email" name="email" required>
+              <div class="campo-con-icono">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <input class="campo" type="email" id="email" name="email" required>
+              </div>
             </div>
             <div class="grupo-campo">
               <label class="etiqueta-campo" for="password">Contraseña <span class="obligatorio">*</span></label>
-              <input class="campo" type="password" id="password" name="password" required>
+              <div class="campo-con-icono">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input class="campo" type="password" id="password" name="password" required>
+              </div>
             </div>
 
             <div class="acciones-formulario">
               <a href="../index.html" class="btn btn-secundario">Cancelar</a>
-              <button type="submit" class="btn btn-primario">Entrar</button>
+              <button type="submit" class="btn btn-primario"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Entrar</button>
             </div>
           </form>
 

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PulseRig · Imagen de fondo de la portada
+  Dibujo propio (hecho a mano en SVG para este proyecto, sin derechos de terceros):
+  plano de una placa base ATX con sus cotas, como si fuera una hoja de calco.
+  Los trazos son blancos y muy transparentes para no competir con el texto.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none" stroke="#F2F6FB" stroke-width="1.5">
+  <!-- Todo el dibujo se desplaza a la izquierda: queda detrás del título de la portada -->
+  <g transform="translate(-440 60)">
+  <g opacity="0.22">
+    <!-- Contorno de la placa (305 x 244 mm a escala) -->
+    <rect x="560" y="90" width="520" height="420"/>
+    <!-- Agujeros de los tornillos -->
+    <circle cx="580" cy="110" r="6"/><circle cx="1060" cy="110" r="6"/>
+    <circle cx="580" cy="490" r="6"/><circle cx="1060" cy="490" r="6"/>
+    <circle cx="820" cy="300" r="6"/>
+    <!-- Zócalo de la CPU con su rejilla de contactos -->
+    <rect x="700" y="140" width="120" height="120"/>
+    <rect x="720" y="160" width="80" height="80" stroke-dasharray="3 3"/>
+    <!-- Ranuras de memoria RAM -->
+    <rect x="860" y="130" width="12" height="190"/>
+    <rect x="884" y="130" width="12" height="190"/>
+    <rect x="908" y="130" width="12" height="190"/>
+    <rect x="932" y="130" width="12" height="190"/>
+    <!-- Ranuras PCIe -->
+    <rect x="600" y="340" width="300" height="16"/>
+    <rect x="600" y="390" width="200" height="12"/>
+    <rect x="600" y="430" width="300" height="16"/>
+    <!-- Conector de alimentación de 24 pines -->
+    <rect x="1010" y="200" width="30" height="110"/>
+    <!-- Disipador del chipset -->
+    <rect x="940" y="380" width="90" height="90"/>
+    <circle cx="985" cy="425" r="30"/>
+    <!-- Pistas: líneas que unen los componentes -->
+    <polyline points="820,200 845,200 845,140 860,140"/>
+    <polyline points="760,260 760,320 900,320 900,340"/>
+    <polyline points="820,230 990,230 990,250 1010,250"/>
+    <polyline points="900,356 930,356 930,425 940,425"/>
+    <polyline points="700,200 640,200 640,340"/>
+    <!-- Cotas: ancho y alto de la placa, con flechas -->
+    <line x1="560" y1="550" x2="1080" y2="550"/>
+    <line x1="560" y1="540" x2="560" y2="560"/><line x1="1080" y1="540" x2="1080" y2="560"/>
+    <polyline points="572,544 560,550 572,556"/><polyline points="1068,544 1080,550 1068,556"/>
+    <line x1="1120" y1="90" x2="1120" y2="510"/>
+    <line x1="1110" y1="90" x2="1130" y2="90"/><line x1="1110" y1="510" x2="1130" y2="510"/>
+    <polyline points="1114,102 1120,90 1126,102"/><polyline points="1114,498 1120,510 1126,498"/>
+    <!-- Círculos de detalle con su línea guía -->
+    <circle cx="760" cy="200" r="90" stroke-dasharray="6 6"/>
+    <polyline points="690,130 600,60 470,60"/>
+  </g>
+  <!-- Textos de las cotas (sin fuentes externas: una imagen de fondo no las carga) -->
+  <g opacity="0.3" fill="#F2F6FB" stroke="none" font-family="monospace" font-size="16">
+    <text x="790" y="580">305 mm</text>
+    <text x="1140" y="305">244 mm</text>
+    <text x="470" y="50">DET. A · ZÓCALO AM5</text>
+  </g>
+  </g>
+</svg>

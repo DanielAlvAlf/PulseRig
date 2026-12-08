@@ -7,24 +7,104 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Iconos: Font Awesome 6 (versión gratuita) desde el CDN de cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <div class="contenido">
 
-    <!-- FICHA PÚBLICA: tarjeta pequeña para compartir el estado de un equipo.
-         Reutiliza el panel de salud de detalle-equipo.html. -->
+    <!-- ===== CABECERA MÍNIMA =====
+         La ficha pública la ve gente sin cuenta (por ejemplo, un comprador):
+         solo lleva la marca y un enlace para conocer PulseRig. -->
+    <header class="menu-principal">
+      <div class="contenedor">
+        <a href="../index.html" class="marca">
+          <span class="marca__sello" data-estado="sano">
+            <svg viewBox="0 0 22 14" aria-hidden="true"><path class="pulso pulso--logo" d="M0 7h6l2-5 3 10 2-5h9"></path></svg>
+          </span>
+          PulseRig
+        </a>
+        <a href="../index.html" class="btn btn-secundario"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ¿Qué es PulseRig?</a>
+      </div>
+    </header>
+    <!-- ===== FIN CABECERA MÍNIMA ===== -->
+
+    <!--
+      FICHA PÚBLICA · certificado de estado de un equipo.
+      El propietario la comparte con un enlace con token; solo se ve lo que
+      él decide. En la fase 2 los datos llegarán de la API propia
+      (api/equipo.php?token= y api/timeline.php?token=) con fetch.
+      Reutiliza .certificado (detalle-outlet) y .linea-tiempo (detalle-equipo).
+    -->
     <main class="widget-publico">
-      <div class="panel-salud widget-publico__tarjeta">
-        <div class="panel-salud__cabecera" data-estado="sano">
-          <p class="etiqueta-dato">Health Score</p>
-          <p><span class="panel-salud__cifra">85</span> <span class="etiqueta-dato">/ 100 · Sano</span></p>
-          <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path class="pulso pulso--lento" d="M0 24h40l6-4 6 4h10l5 10 8-30 8 26 5-6h22l8-5 8 5h44l6-4 6 4h10l5 10 8-30 8 26 5-6h22l8-5 8 5h34"></path></svg>
-        </div>
-        <div class="widget-publico__pie">
-          <h3>Torre principal</h3>
-          <a href="../index.html" class="widget-publico__enlace">Generado con PulseRig &rarr;</a>
-        </div>
+      <div class="widget-publico__tarjeta">
+
+        <section class="certificado" data-estado="sano">
+          <div class="certificado__cabecera">
+            <div>
+              <p class="etiqueta-dato"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificado de estado · PR-0001</p>
+              <h1>Torre principal</h1>
+            </div>
+            <span class="certificado__sello" role="img" aria-label="Sello de certificado verificado por PulseRig"></span>
+          </div>
+          <p class="certificado__nota"><span class="certificado__cifra">85</span> <span class="etiqueta-dato">/ 100 · Sano</span></p>
+          <svg class="certificado__pulso" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path class="pulso pulso--lento" d="M0 24h40l6-4 6 4h10l5 10 8-30 8 26 5-6h22l8-5 8 5h44l6-4 6 4h10l5 10 8-30 8 26 5-6h22l8-5 8 5h34"></path></svg>
+          <div class="tarjeta__cuerpo">
+            <div class="tarjeta__fila">
+              <span class="tarjeta__fila-etiqueta">Tipo</span>
+              <span class="tarjeta__fila-valor">Torre · montada 03/2024</span>
+            </div>
+            <div class="tarjeta__fila">
+              <span class="tarjeta__fila-etiqueta">Componentes</span>
+              <span class="tarjeta__fila-valor">6</span>
+            </div>
+            <div class="tarjeta__fila">
+              <span class="tarjeta__fila-etiqueta">Garantías activas</span>
+              <span class="tarjeta__fila-valor" data-estado="atencion">2 de 6</span>
+            </div>
+            <div class="tarjeta__fila">
+              <span class="tarjeta__fila-etiqueta">Último mantenimiento</span>
+              <span class="tarjeta__fila-valor" data-estado="sano">26/11/2026</span>
+            </div>
+            <div class="tarjeta__fila">
+              <span class="tarjeta__fila-etiqueta">Temperatura CPU</span>
+              <span class="tarjeta__fila-valor" data-estado="sano">58 °C en carga</span>
+            </div>
+          </div>
+
+          <h2 class="certificado__subtitulo">Últimos eventos</h2>
+          <ol class="linea-tiempo">
+            <li class="linea-tiempo__hito" data-estado="sano">
+              <span class="linea-tiempo__icono"><i class="fa-solid fa-broom" aria-hidden="true"></i></span>
+              <div>
+                <p class="etiqueta-dato">26/11/2026</p>
+                <p class="linea-tiempo__titulo">Limpieza general</p>
+              </div>
+            </li>
+            <li class="linea-tiempo__hito" data-estado="atencion">
+              <span class="linea-tiempo__icono"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+              <div>
+                <p class="etiqueta-dato">11/2026</p>
+                <p class="linea-tiempo__titulo">Vence la garantía de la refrigeración</p>
+              </div>
+            </li>
+            <li class="linea-tiempo__hito" data-estado="sano">
+              <span class="linea-tiempo__icono"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+              <div>
+                <p class="etiqueta-dato">10/04/2026</p>
+                <p class="linea-tiempo__titulo">Cambio de pasta térmica</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="texto-pequeno certificado__pie">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            Datos verificados por PulseRig el 08/12/2026.
+            <a href="../index.html">Generado con PulseRig &rarr;</a>
+          </p>
+        </section>
+
       </div>
     </main>
 

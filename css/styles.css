@@ -42,9 +42,18 @@
     linear-gradient(rgba(242, 246, 251, 0.04) 1px, transparent 1px) 0 0 / 20px 20px,
     linear-gradient(90deg, rgba(242, 246, 251, 0.04) 1px, transparent 1px) 0 0 / 20px 20px;
 
-  /* Bordes y radios: esquinas casi rectas, como un dibujo técnico */
+  /* Bordes y radios: esquinas casi rectas, como un dibujo técnico.
+     Los paneles grandes (tarjetas, monitor) se redondean un poco más */
   --radio: 2px;
+  --radio-panel: 6px;
   --borde: 1px solid var(--linea);
+
+  /* Sombras: siempre del mismo azul muy oscuro, para que todo parezca
+     papel levantado sobre la mesa de dibujo */
+  --sombra-color: rgba(6, 20, 40, 0.55);
+  --sombra-panel: 0 6px 18px var(--sombra-color);      /* paneles en reposo */
+  --sombra-elevada: 0 14px 30px var(--sombra-color);   /* al pasar el ratón */
+  --sombra-texto: 0 2px 12px rgba(6, 20, 40, 0.9);     /* títulos sobre imagen */
 
   /* Espaciado */
   --espacio-xs: 0.4rem;
@@ -53,6 +62,9 @@
   --espacio-lg: 1.3rem;
   --espacio-xl: 1.6rem;
   --espacio-seccion: 4rem;
+
+  /* Transiciones: misma duración en toda la web para que se sienta igual */
+  --transicion: 0.2s ease;
 
   /* Tipografía */
   --fuente-titulos: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* rótulos del plano */
@@ -200,10 +212,12 @@ p {
    Cualquier elemento con data-estado="sano | atencion | critico" toma el
    color de ese estado. Sirve para texto, trazos SVG (currentColor) y celdas.
    Ejemplo: <span data-estado="atencion">caduca en 23 días</span>
+   Además define --halo, el fondo suave de su color, que usan los
+   degradados radiales del Health Score.
    ========================================================================== */
-[data-estado="sano"]     { color: var(--sano); }
-[data-estado="atencion"] { color: var(--atencion); }
-[data-estado="critico"]  { color: var(--critico); }
+[data-estado="sano"]     { color: var(--sano);     --halo: var(--sano-fondo); }
+[data-estado="atencion"] { color: var(--atencion); --halo: var(--atencion-fondo); }
+[data-estado="critico"]  { color: var(--critico);  --halo: var(--critico-fondo); }
 
 /* Línea de pulso (electrocardiograma). Se dibuja con el color del texto,
    así que hereda el del data-estado que la rodea. Un trozo de la línea
@@ -241,11 +255,16 @@ p {
   50% { opacity: 0.25; }
 }
 
-/* Quien prefiera menos movimiento ve las líneas quietas y completas */
+/* Quien prefiera menos movimiento ve las líneas quietas y completas,
+   y las tarjetas y botones no se desplazan al pasar el ratón */
 @media (prefers-reduced-motion: reduce) {
   .pulso, .latido {
     animation: none;
     stroke-dasharray: none;
+  }
+
+  .btn, .tarjeta--anuncio {
+    transform: none !important;
   }
 }
 
@@ -282,6 +301,7 @@ main {
   z-index: 10;
   background: var(--panel);
   border-bottom: var(--borde);
+  box-shadow: 0 2px 10px var(--sombra-color);  /* separa el menú fijo del contenido que pasa por debajo */
 }
 
 .menu-principal .contenedor {
@@ -354,6 +374,7 @@ main {
   font-size: 0.95rem;
   color: var(--hielo);
   opacity: 0.6;
+  transition: opacity var(--transicion), color var(--transicion);  /* se ilumina poco a poco */
 }
 
 .menu-enlaces a:hover {
@@ -363,6 +384,13 @@ main {
 .menu-enlaces a[aria-current="page"] {
   opacity: 1;
   color: var(--sano);
+}
+
+/* Iconos de Font Awesome del menú: ancho fijo para que los textos queden alineados */
+.menu-enlaces i {
+  width: 1.2em;
+  margin-right: 0.2rem;
+  text-align: center;
 }
 
 .menu-acceso {
@@ -434,30 +462,15 @@ main {
    5. COMPONENTES
    ========================================================================== */
 
-/* --- Alerta --- */
-.alerta {
-  display: flex;
-  gap: var(--espacio-sm);
-  align-items: flex-start;
-  padding: var(--espacio-md) var(--espacio-lg);
-  border: 1.5px dashed var(--atencion);
+/* --- Aviso de maqueta ---
+   Nota visible en formularios y acciones que aún no funcionan (fase 2: PHP) */
+.aviso-maqueta {
+  margin-bottom: var(--espacio-md);
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-left: 3px solid var(--atencion);
   background: var(--atencion-fondo);
-  margin-bottom: var(--espacio-xl);
-}
-
-.alerta--critica {
-  border-color: var(--critico);
-  background: var(--critico-fondo);
-}
-
-.alerta__titulo {
-  font-weight: 600;
-  color: var(--hielo);
-}
-
-.alerta__texto {
+  font-size: 0.8rem;
   color: var(--gris-frio);
-  font-size: 0.95rem;
 }
 
 /* --- Badge de estado --- */
@@ -505,8 +518,9 @@ main {
 .tarjeta {
   background: var(--panel-calco);
   border: var(--borde);
-  border-radius: var(--radio);
+  border-radius: var(--radio-panel);
   padding: var(--espacio-lg);
+  box-shadow: var(--sombra-panel);  /* da profundidad: la tarjeta se separa del plano */
 }
 
 .tarjeta--estado-sano { border-color: var(--sano-borde); }
@@ -576,7 +590,10 @@ main {
   border-radius: var(--radio);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  gap: var(--espacio-xs);  /* separa el icono de Font Awesome del texto */
+  /* Color, borde, sombra y desplazamiento cambian suavemente al pasar el ratón */
+  transition: background-color var(--transicion), border-color var(--transicion),
+              color var(--transicion), box-shadow var(--transicion), transform var(--transicion);
 }
 
 .btn:disabled {
@@ -599,6 +616,8 @@ main {
 .btn-primario:hover:not(:disabled) {
   background: var(--sano);
   color: var(--grafito);
+  transform: translateY(-2px);              /* el botón "sube" un poco */
+  box-shadow: 0 6px 16px var(--sombra-color);
 }
 
 .btn-secundario {
@@ -609,6 +628,7 @@ main {
 
 .btn-secundario:hover:not(:disabled) {
   border-color: var(--sano);
+  color: var(--sano);
 }
 
 .btn-critico {
@@ -652,10 +672,38 @@ main {
   font-family: var(--fuente-sans);
   font-size: 0.92rem;
   outline: none;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
 }
 
+/* Al escribir, el campo se marca con un halo verde (sustituye al outline) */
 .campo:focus {
   border-color: var(--sano);
+  box-shadow: 0 0 0 3px var(--sano-fondo);
+}
+
+/* Campo con icono de Font Awesome a la izquierda (login, registro, buscador).
+   Estructura: <div class="campo-con-icono"><i class="fa-solid …"></i><input class="campo"></div> */
+.campo-con-icono {
+  position: relative;
+}
+
+.campo-con-icono i {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gris-frio);
+  pointer-events: none;  /* el clic pasa al campo */
+  transition: color var(--transicion);
+}
+
+/* El icono se pinta de verde mientras el campo tiene el foco */
+.campo-con-icono:focus-within i {
+  color: var(--sano);
+}
+
+.campo-con-icono .campo {
+  padding-left: 2.4rem;  /* sitio para el icono */
 }
 
 select.campo {
@@ -744,8 +792,9 @@ select.campo {
   max-width: 420px;
   background: var(--panel);
   border: var(--borde);
-  border-radius: var(--radio);
+  border-radius: var(--radio-panel);
   padding: var(--espacio-lg);
+  box-shadow: var(--sombra-elevada);  /* la ventana queda por encima de todo */
 }
 
 .modal-confirmacion__titulo {
@@ -765,7 +814,7 @@ select.campo {
   flex-wrap: wrap;
 }
 
-/* --- Filtros (catálogo / outlet) --- */
+/* --- Filtros (outlet) --- */
 .filtros__toggle {
   display: flex;
 }
@@ -796,11 +845,40 @@ select.campo {
   font-size: clamp(2.8rem, 7vw, 5rem);
 }
 
+/* El título de la portada va sobre una imagen de fondo: la sombra
+   oscura lo mantiene legible aunque pase por encima de una línea */
+.portada h1 {
+  text-shadow: var(--sombra-texto);
+}
+
 .hero {
   display: grid;
   gap: var(--espacio-seccion);
   align-items: center;
   padding: var(--espacio-seccion) 0 var(--espacio-xl);
+}
+
+/* Portada con imagen de fondo: plano de una placa base (img/portada-plano.svg,
+   dibujo propio) que queda detrás del título. Lleva dos capas; la primera
+   se pinta encima:
+     1. Degradado lineal con el azul del fondo (--grafito: #163E73 =
+        rgb 22, 62, 115): deja ver el plano a la izquierda y lo tapa a la
+        derecha, donde va el despiece, para que no se mezclen los dibujos.
+     2. La imagen, que con background-size: cover llena la caja sin deformarse.
+   El título lleva text-shadow (.portada h1) para leerse sobre las líneas. */
+.portada {
+  margin-top: var(--espacio-md);
+  padding-left: var(--espacio-xl);
+  padding-right: var(--espacio-xl);
+  border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  background-image:
+    linear-gradient(100deg, rgba(22, 62, 115, 0.2) 0%, rgba(22, 62, 115, 0.6) 40%, var(--grafito) 62%),
+    url("../img/portada-plano.svg");
+  background-size: auto, cover;  /* un valor por capa: degradado | imagen */
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: var(--sombra-panel);
 }
 
 .hero__descripcion {
@@ -921,7 +999,10 @@ select.campo {
 /* Monitor de constantes: panel con un canal (fila) por equipo */
 .monitor {
   border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  overflow: hidden;  /* el fondo de las filas no se sale de las esquinas redondeadas */
   background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
 }
 
 .monitor__cabecera {
@@ -977,12 +1058,15 @@ select.campo {
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
+  text-shadow: 0 0 14px currentColor;  /* brillo del color de estado, como un display */
 }
 
 /* Tabla con aspecto de lista de piezas de un plano */
 .tabla-plano {
   overflow-x: auto;
   border: 1px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--sombra-panel);
 }
 
 .tabla-plano table {
@@ -1009,6 +1093,32 @@ select.campo {
   border-bottom: none;
 }
 
+/* Filas alternas: las pares llevan un fondo algo más claro para seguir
+   cada fila con la vista (almacén, estadísticas y portada) */
+.tabla-plano tbody tr:nth-child(even) {
+  background: rgba(242, 246, 251, 0.05);
+}
+
+.tabla-plano tbody tr {
+  transition: background-color var(--transicion);
+}
+
+/* Al pasar el ratón la fila se marca un poco más */
+.tabla-plano tbody tr:hover {
+  background: rgba(242, 246, 251, 0.09);
+}
+
+/* Cifras y botones en una sola línea */
+.tabla-plano td.cifra,
+.tabla-plano__acciones {
+  white-space: nowrap;
+}
+
+.tabla-plano__acciones .btn {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
 /* Tarjetas de funciones: recuadro discontinuo, como una zona acotada */
 .funcion {
   display: flex;
@@ -1030,7 +1140,9 @@ select.campo {
   max-width: 420px;
   padding: var(--espacio-xl);
   border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
   background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
 }
 
 .pagina-acceso__caja h1 {
@@ -1057,13 +1169,14 @@ select.campo {
 
 /* --- equipos.html ------------------------------------------------------
    La lista es un .monitor (portada) con un canal por equipo, ordenados de
-   peor a mejor Health Score. 
+   peor a mejor Health Score.
    ------------------------------------------------------------------------ */
 /* Cada equipo es un enlace a su ficha. El data-estado va en el div de dentro
    para que el color del enlace no lo pise */
 .equipo-canal {
   display: block;
   border-bottom: 1px dashed var(--linea);
+  transition: background-color var(--transicion);
 }
 
 .equipo-canal:last-child {
@@ -1134,6 +1247,99 @@ select.campo {
   margin-left: auto;
   font-weight: 600;
   color: var(--hielo);
+  transition: color var(--transicion), transform var(--transicion);
+}
+
+/* Al pasar por el equipo, "Ver ficha →" se pinta de verde y avanza */
+.equipo-canal:hover .equipo-canal__ver {
+  color: var(--sano);
+  transform: translateX(4px);
+}
+
+/* Panel de alertas: lista única de avisos, de más a menos urgente */
+.alertas {
+  margin-bottom: var(--espacio-xl);
+  border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  overflow: hidden;
+  background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
+}
+
+.alertas__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-xs) var(--espacio-lg);
+  padding: var(--espacio-md) var(--espacio-lg);
+  border-bottom: 1.5px solid var(--hielo);
+}
+
+.alertas__cabecera h2 {
+  font-size: 1.6rem;
+}
+
+.alertas__cabecera h2 i {
+  font-size: 1.2rem;
+  color: var(--atencion);
+}
+
+/* Cada alerta: icono | texto | enlace. El borde izquierdo y el icono
+   toman el color de su data-estado (currentColor) */
+.alertas__item {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: var(--espacio-md);
+  align-items: center;
+  padding: var(--espacio-sm) var(--espacio-lg);
+  border-left: 4px solid currentColor;
+  border-bottom: 1px dashed var(--linea);
+  transition: background-color var(--transicion);
+}
+
+.alertas__item:last-child {
+  border-bottom: none;
+}
+
+/* La primera alerta es la más urgente: lleva el fondo de su color */
+.alertas__item:first-child {
+  background: var(--halo);
+}
+
+.alertas__item:hover {
+  background: rgba(242, 246, 251, 0.06);
+}
+
+.alertas__icono {
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.alertas__item .etiqueta-dato {
+  color: inherit;  /* tipo y equipo en el color del estado */
+}
+
+.alertas__texto {
+  color: var(--hielo);
+  font-size: 0.95rem;
+}
+
+.alertas__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hielo);
+  white-space: nowrap;
+  transition: color var(--transicion), gap var(--transicion);
+}
+
+/* La flecha se separa un poco al pasar el ratón */
+.alertas__enlace:hover {
+  color: var(--sano);
+  gap: var(--espacio-sm);
 }
 
 /* --- detalle-equipo.html ------------------------------------------------
@@ -1141,12 +1347,13 @@ select.campo {
    data-estado. Aquí solo va lo propio de esta página.
    ------------------------------------------------------------------------ */
 .enlace-volver {
-  display: inline-flex;
+  display: inline-flex;  /* gap separa el icono de la flecha del texto */
   align-items: center;
   gap: var(--espacio-xs);
   color: var(--gris-frio);
   font-size: 0.9rem;
   margin-bottom: var(--espacio-md);
+  transition: color var(--transicion);
 }
 
 .enlace-volver:hover {
@@ -1182,12 +1389,18 @@ select.campo {
   flex: 1 1 320px;
   min-width: 0;
   border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  overflow: hidden;
   background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
 }
 
+/* Degradado radial: halo del color del estado detrás de la cifra.
+   --halo viene del data-estado de la cabecera (ver ESTADOS) */
 .panel-salud__cabecera {
   padding: var(--espacio-md) var(--espacio-lg);
   border-bottom: 1.5px solid var(--hielo);
+  background: radial-gradient(circle at 22% 55%, var(--halo, transparent) 0%, transparent 65%);
 }
 
 .panel-salud__cifra {
@@ -1195,6 +1408,7 @@ select.campo {
   font-size: 6rem;
   font-weight: 700;
   line-height: 0.9;
+  text-shadow: 0 0 22px currentColor;  /* la cifra brilla con el color de su estado */
 }
 
 .panel-salud__cabecera svg {
@@ -1280,29 +1494,115 @@ select.campo {
   stroke-dasharray: 4 4;
 }
 
-/* Bitácora de mantenimiento: fecha | tarea */
-.bitacora {
+/* Avisos proactivos dentro del panel de salud */
+.avisos {
+  padding: var(--espacio-sm) var(--espacio-lg) var(--espacio-md);
   border-top: 1.5px solid var(--hielo);
 }
 
-.bitacora__entrada {
+.avisos ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-xs);
+  font-size: 0.9rem;
+}
+
+.avisos i {
+  width: 1.2em;
+  text-align: center;
+}
+
+/* Línea de tiempo: un hito por evento, del más reciente al más antiguo.
+   Cada hito es icono | texto, y una raya vertical une un icono con el siguiente */
+.linea-tiempo {
+  border-top: 1.5px solid var(--hielo);
+  padding-top: var(--espacio-md);
+}
+
+.linea-tiempo__hito {
+  position: relative;
   display: grid;
-  grid-template-columns: 8rem 1fr;
+  grid-template-columns: 36px 1fr;
   gap: var(--espacio-md);
-  padding: 0.75rem 0;
-  border-bottom: 1px dashed var(--linea);
+  padding-bottom: var(--espacio-lg);
 }
 
-.bitacora__entrada:last-child {
-  border-bottom: none;
+/* Los hitos sin data-estado (cambios neutros) van en blanco */
+.linea-tiempo__hito:not([data-estado]) {
+  color: var(--hielo);
 }
 
-/* --- almacen.html --- */
-.tarjeta-almacen__procedencia {
-  color: var(--gris-frio);
+/* Raya vertical que baja desde el icono hasta el siguiente hito */
+.linea-tiempo__hito::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  border-left: 1.5px dashed var(--linea);
 }
 
-/* --- catalogo.html / outlet.html --- */
+/* El último hito no tiene nada debajo: sin raya */
+.linea-tiempo__hito:last-child::before {
+  display: none;
+}
+
+.linea-tiempo__icono {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: var(--grafito);
+  font-size: 0.9rem;
+  transition: box-shadow var(--transicion);
+}
+
+/* El hito más reciente se rellena de su color: es "lo último" */
+.linea-tiempo__hito:first-child .linea-tiempo__icono {
+  background: currentColor;
+}
+
+.linea-tiempo__hito:first-child .linea-tiempo__icono i {
+  color: var(--grafito);
+}
+
+.linea-tiempo__hito:hover .linea-tiempo__icono {
+  box-shadow: 0 0 0 4px var(--halo, rgba(242, 246, 251, 0.12));
+}
+
+.linea-tiempo__hito .etiqueta-dato {
+  color: inherit;
+}
+
+.linea-tiempo__titulo {
+  font-weight: 600;
+  color: var(--hielo);
+}
+
+/* --- almacen.html ---
+   Tabla de piezas (.tabla-plano) con un icono por categoría */
+.pieza-almacen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+}
+
+/* Icono de Font Awesome dentro de un círculo, como los números del despiece */
+.icono-categoria {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--hielo);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: var(--hielo);
+}
+
+/* --- outlet.html --- */
 .buscador {
   display: flex;
   flex-direction: column;
@@ -1314,19 +1614,31 @@ select.campo {
   flex: 1;
 }
 
-.catalogo__layout {
+.outlet__layout {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-lg);
 }
 
 /* El recuadro lo lleva .filtros__panel: si está plegado (móvil) no queda una caja vacía */
-.catalogo__filtros {
+.outlet__filtros {
   min-width: 0;
 }
 
-.catalogo__resultados {
+.outlet__resultados {
   flex: 1;
+}
+
+/* Tarjeta de anuncio: al pasar el ratón sube y su sombra crece,
+   como una hoja que se levanta del plano */
+.tarjeta--anuncio {
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.tarjeta--anuncio:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-elevada);
+  border-color: var(--hielo);
 }
 
 /* --- detalle-outlet.html --- */
@@ -1360,6 +1672,85 @@ select.campo {
   margin-top: var(--espacio-lg);
   padding-top: var(--espacio-lg);
   border-top: var(--borde);
+}
+
+/* Certificado de estado (detalle-outlet.html y publico.html).
+   El borde, el halo radial y la cifra toman el color de su data-estado */
+.certificado {
+  margin-top: var(--espacio-lg);
+  padding: var(--espacio-lg);
+  border: 1.5px solid currentColor;
+  border-radius: var(--radio-panel);
+  background:
+    radial-gradient(circle at 15% 30%, var(--halo, transparent) 0%, transparent 55%),
+    var(--panel-calco);
+  box-shadow: var(--sombra-panel);
+}
+
+.certificado__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espacio-md);
+}
+
+.certificado .etiqueta-dato {
+  color: inherit;
+}
+
+.certificado h1,
+.certificado h2 {
+  margin-top: var(--espacio-xs);
+}
+
+/* Sello: imagen propia (img/sello-certificado.svg). Con background-size:
+   contain se ve entera dentro de su caja, sea del tamaño que sea */
+.certificado__sello {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  background-image: url("../img/sello-certificado.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.certificado__nota {
+  margin: var(--espacio-sm) 0;
+  color: inherit;
+}
+
+.certificado__cifra {
+  font-family: var(--fuente-titulos);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 0.9;
+  text-shadow: 0 0 22px currentColor;  /* mismo brillo que el Health Score de la ficha */
+}
+
+.certificado__pulso {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-bottom: var(--espacio-sm);
+}
+
+.certificado__subtitulo {
+  font-size: 1.4rem;
+  margin: var(--espacio-lg) 0 var(--espacio-sm);
+}
+
+.certificado__pie {
+  margin-top: var(--espacio-md);
+}
+
+.certificado__pie i {
+  color: var(--sano);
+}
+
+.certificado__pie a {
+  color: var(--sano);
+  text-decoration: underline;
 }
 
 /* --- estadisticas.html ------------------------------------------------
@@ -1430,33 +1821,17 @@ select.campo {
   margin-top: var(--espacio-xs);
 }
 
-/* --- publico.html --- */
+/* --- publico.html ---
+   Ficha pública: un .certificado centrado bajo una cabecera mínima */
 .widget-publico {
-  min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: var(--espacio-lg);
+  padding: var(--espacio-xl) var(--espacio-lg) var(--espacio-seccion);
 }
 
 .widget-publico__tarjeta {
   width: 100%;
-  max-width: 340px;
-}
-
-.widget-publico__pie {
-  padding: var(--espacio-md) var(--espacio-lg);
-}
-
-.widget-publico__enlace {
-  display: inline-block;
-  margin-top: var(--espacio-xs);
-  font-size: 0.8rem;
-  color: var(--gris-frio);
-}
-
-.widget-publico__enlace:hover {
-  color: var(--sano);
+  max-width: 480px;
 }
 
 /* ==========================================================================
@@ -1526,6 +1901,13 @@ select.campo {
     gap: var(--espacio-lg);
   }
 
+  /* El primer enlace (Inicio) se separa del resto con una línea:
+     a la izquierda la parte pública, a la derecha la aplicación */
+  .menu-enlaces li:first-child {
+    padding-right: var(--espacio-lg);
+    border-right: var(--borde);
+  }
+
   .rejilla {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1568,12 +1950,12 @@ select.campo {
     grid-column: auto;
   }
 
-  .catalogo__layout {
+  .outlet__layout {
     flex-direction: row;
     align-items: flex-start;
   }
 
-  .catalogo__filtros {
+  .outlet__filtros {
     width: 260px;
     flex-shrink: 0;
   }

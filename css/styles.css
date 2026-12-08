@@ -765,7 +765,7 @@ select.campo {
   flex-wrap: wrap;
 }
 
-/* --- Filtros (catálogo / outlet) --- */
+/* --- Filtros (outlet) --- */
 .filtros__toggle {
   display: flex;
 }
@@ -1302,7 +1302,7 @@ select.campo {
   color: var(--gris-frio);
 }
 
-/* --- catalogo.html / outlet.html --- */
+/* --- outlet.html --- */
 .buscador {
   display: flex;
   flex-direction: column;
@@ -1314,18 +1314,18 @@ select.campo {
   flex: 1;
 }
 
-.catalogo__layout {
+.outlet__layout {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-lg);
 }
 
 /* El recuadro lo lleva .filtros__panel: si está plegado (móvil) no queda una caja vacía */
-.catalogo__filtros {
+.outlet__filtros {
   min-width: 0;
 }
 
-.catalogo__resultados {
+.outlet__resultados {
   flex: 1;
 }
 
@@ -1568,12 +1568,12 @@ select.campo {
     grid-column: auto;
   }
 
-  .catalogo__layout {
+  .outlet__layout {
     flex-direction: row;
     align-items: flex-start;
   }
 
-  .catalogo__filtros {
+  .outlet__filtros {
     width: 260px;
     flex-shrink: 0;
   }

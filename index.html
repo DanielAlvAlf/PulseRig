@@ -23,7 +23,10 @@
 -->
 <body>
 
-  <!-- ===== CABECERA ===== -->
+  <!-- ===== CABECERA =====
+       Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+       Solo cambian aria-current (página actual) y la zona de acceso:
+       sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
   <header class="menu-principal">
     <div class="contenedor">
       <a href="index.html" class="marca">
@@ -38,11 +41,14 @@
       </button>
       <nav class="menu-grupo collapse" id="menuPrincipal">
         <ul class="menu-enlaces">
-          <li><a href="pages/catalogo.html">Catálogo</a></li>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="pages/equipos.html">Mis equipos</a></li>
+          <li><a href="pages/almacen.html">Almacén</a></li>
           <li><a href="pages/outlet.html">Outlet</a></li>
+          <li><a href="pages/estadisticas.html">Estadísticas</a></li>
         </ul>
         <div class="menu-acceso">
-          <a href="pages/login.html" class="btn btn-secundario">Login</a>
+          <a href="pages/login.html" class="btn btn-secundario">Entrar</a>
           <a href="pages/registro.html" class="btn btn-primario">Registro</a>
         </div>
       </nav>
@@ -64,7 +70,7 @@
           </p>
           <div class="hero__acciones">
             <a href="pages/registro.html" class="btn btn-primario">Dibujar mi primer equipo</a>
-            <a href="pages/catalogo.html" class="btn btn-secundario">Ver catálogo</a>
+            <a href="pages/outlet.html" class="btn btn-secundario">Ver el Outlet</a>
           </div>
         </div>
 
@@ -237,8 +243,8 @@
           </article>
           <article class="funcion">
             <p class="etiqueta-dato">Comprar y vender</p>
-            <h3>Catálogo y Outlet</h3>
-            <p class="texto-secundario">Consulta piezas antes de comprar y vende las que sobran con la ficha ya rellenada.</p>
+            <h3>Outlet con certificado</h3>
+            <p class="texto-secundario">Vende las piezas que sobran con su Health Score real: el comprador ve su historial.</p>
           </article>
         </div>
       </section>

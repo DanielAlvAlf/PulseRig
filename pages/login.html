@@ -12,10 +12,14 @@
 <body>
   <div class="contenido">
 
-    <!-- ===== CABECERA ===== -->
+    <!-- ===== CABECERA =====
+         Menú común a las 9 páginas: mismos enlaces en el mismo orden.
+         Solo cambian aria-current (página actual) y la zona de acceso:
+         sin sesión, Entrar y Registro; con sesión, saludo y Cerrar sesión. -->
     <header class="menu-principal">
       <div class="contenedor">
         <a href="../index.html" class="marca">
+          <!-- Logo: sello redondo con un pulso que se mueve -->
           <span class="marca__sello" data-estado="sano">
             <svg viewBox="0 0 22 14" aria-hidden="true"><path class="pulso pulso--logo" d="M0 7h6l2-5 3 10 2-5h9"></path></svg>
           </span>
@@ -26,11 +30,14 @@
         </button>
         <nav class="menu-grupo collapse" id="menuPrincipal">
           <ul class="menu-enlaces">
-            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="equipos.html">Mis equipos</a></li>
+            <li><a href="almacen.html">Almacén</a></li>
             <li><a href="outlet.html">Outlet</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
           </ul>
           <div class="menu-acceso">
-            <a href="login.html" class="btn btn-secundario" aria-current="page">Login</a>
+            <a href="login.html" class="btn btn-secundario" aria-current="page">Entrar</a>
             <a href="registro.html" class="btn btn-primario">Registro</a>
           </div>
         </nav>

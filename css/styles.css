@@ -462,32 +462,6 @@ main {
    5. COMPONENTES
    ========================================================================== */
 
-/* --- Alerta --- */
-.alerta {
-  display: flex;
-  gap: var(--espacio-sm);
-  align-items: flex-start;
-  padding: var(--espacio-md) var(--espacio-lg);
-  border: 1.5px dashed var(--atencion);
-  background: var(--atencion-fondo);
-  margin-bottom: var(--espacio-xl);
-}
-
-.alerta--critica {
-  border-color: var(--critico);
-  background: var(--critico-fondo);
-}
-
-.alerta__titulo {
-  font-weight: 600;
-  color: var(--hielo);
-}
-
-.alerta__texto {
-  color: var(--gris-frio);
-  font-size: 0.95rem;
-}
-
 /* --- Aviso de maqueta ---
    Nota visible en formularios y acciones que aún no funcionan (fase 2: PHP) */
 .aviso-maqueta {
@@ -1195,7 +1169,7 @@ select.campo {
 
 /* --- equipos.html ------------------------------------------------------
    La lista es un .monitor (portada) con un canal por equipo, ordenados de
-   peor a mejor Health Score. 
+   peor a mejor Health Score.
    ------------------------------------------------------------------------ */
 /* Cada equipo es un enlace a su ficha. El data-estado va en el div de dentro
    para que el color del enlace no lo pise */

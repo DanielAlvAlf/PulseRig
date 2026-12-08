@@ -212,10 +212,12 @@ p {
    Cualquier elemento con data-estado="sano | atencion | critico" toma el
    color de ese estado. Sirve para texto, trazos SVG (currentColor) y celdas.
    Ejemplo: <span data-estado="atencion">caduca en 23 días</span>
+   Además define --halo, el fondo suave de su color, que usan los
+   degradados radiales del Health Score.
    ========================================================================== */
-[data-estado="sano"]     { color: var(--sano); }
-[data-estado="atencion"] { color: var(--atencion); }
-[data-estado="critico"]  { color: var(--critico); }
+[data-estado="sano"]     { color: var(--sano);     --halo: var(--sano-fondo); }
+[data-estado="atencion"] { color: var(--atencion); --halo: var(--atencion-fondo); }
+[data-estado="critico"]  { color: var(--critico);  --halo: var(--critico-fondo); }
 
 /* Línea de pulso (electrocardiograma). Se dibuja con el color del texto,
    así que hereda el del data-estado que la rodea. Un trozo de la línea
@@ -1284,9 +1286,12 @@ select.campo {
   box-shadow: var(--sombra-panel);
 }
 
+/* Degradado radial: halo del color del estado detrás de la cifra.
+   --halo viene del data-estado de la cabecera (ver ESTADOS) */
 .panel-salud__cabecera {
   padding: var(--espacio-md) var(--espacio-lg);
   border-bottom: 1.5px solid var(--hielo);
+  background: radial-gradient(circle at 22% 55%, var(--halo, transparent) 0%, transparent 65%);
 }
 
 .panel-salud__cifra {

@@ -42,9 +42,18 @@
     linear-gradient(rgba(242, 246, 251, 0.04) 1px, transparent 1px) 0 0 / 20px 20px,
     linear-gradient(90deg, rgba(242, 246, 251, 0.04) 1px, transparent 1px) 0 0 / 20px 20px;
 
-  /* Bordes y radios: esquinas casi rectas, como un dibujo técnico */
+  /* Bordes y radios: esquinas casi rectas, como un dibujo técnico.
+     Los paneles grandes (tarjetas, monitor) se redondean un poco más */
   --radio: 2px;
+  --radio-panel: 6px;
   --borde: 1px solid var(--linea);
+
+  /* Sombras: siempre del mismo azul muy oscuro, para que todo parezca
+     papel levantado sobre la mesa de dibujo */
+  --sombra-color: rgba(6, 20, 40, 0.55);
+  --sombra-panel: 0 6px 18px var(--sombra-color);      /* paneles en reposo */
+  --sombra-elevada: 0 14px 30px var(--sombra-color);   /* al pasar el ratón */
+  --sombra-texto: 0 2px 12px rgba(6, 20, 40, 0.9);     /* títulos sobre imagen */
 
   /* Espaciado */
   --espacio-xs: 0.4rem;
@@ -282,6 +291,7 @@ main {
   z-index: 10;
   background: var(--panel);
   border-bottom: var(--borde);
+  box-shadow: 0 2px 10px var(--sombra-color);  /* separa el menú fijo del contenido que pasa por debajo */
 }
 
 .menu-principal .contenedor {
@@ -523,8 +533,9 @@ main {
 .tarjeta {
   background: var(--panel-calco);
   border: var(--borde);
-  border-radius: var(--radio);
+  border-radius: var(--radio-panel);
   padding: var(--espacio-lg);
+  box-shadow: var(--sombra-panel);  /* da profundidad: la tarjeta se separa del plano */
 }
 
 .tarjeta--estado-sano { border-color: var(--sano-borde); }
@@ -782,8 +793,9 @@ select.campo {
   max-width: 420px;
   background: var(--panel);
   border: var(--borde);
-  border-radius: var(--radio);
+  border-radius: var(--radio-panel);
   padding: var(--espacio-lg);
+  box-shadow: var(--sombra-elevada);  /* la ventana queda por encima de todo */
 }
 
 .modal-confirmacion__titulo {
@@ -832,6 +844,12 @@ select.campo {
 /* Hero: una columna en móvil, dos en escritorio (ver media queries) */
 .hero h1 {
   font-size: clamp(2.8rem, 7vw, 5rem);
+}
+
+/* El título de la portada va sobre una imagen de fondo: la sombra
+   oscura lo mantiene legible aunque pase por encima de una línea */
+.portada h1 {
+  text-shadow: var(--sombra-texto);
 }
 
 .hero {
@@ -959,7 +977,10 @@ select.campo {
 /* Monitor de constantes: panel con un canal (fila) por equipo */
 .monitor {
   border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  overflow: hidden;  /* el fondo de las filas no se sale de las esquinas redondeadas */
   background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
 }
 
 .monitor__cabecera {
@@ -1015,12 +1036,15 @@ select.campo {
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
+  text-shadow: 0 0 14px currentColor;  /* brillo del color de estado, como un display */
 }
 
 /* Tabla con aspecto de lista de piezas de un plano */
 .tabla-plano {
   overflow-x: auto;
   border: 1px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--sombra-panel);
 }
 
 .tabla-plano table {
@@ -1068,7 +1092,9 @@ select.campo {
   max-width: 420px;
   padding: var(--espacio-xl);
   border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
   background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
 }
 
 .pagina-acceso__caja h1 {
@@ -1220,7 +1246,10 @@ select.campo {
   flex: 1 1 320px;
   min-width: 0;
   border: 1.5px solid var(--hielo);
+  border-radius: var(--radio-panel);
+  overflow: hidden;
   background: var(--panel-calco);
+  box-shadow: var(--sombra-panel);
 }
 
 .panel-salud__cabecera {
@@ -1233,6 +1262,7 @@ select.campo {
   font-size: 6rem;
   font-weight: 700;
   line-height: 0.9;
+  text-shadow: 0 0 22px currentColor;  /* la cifra brilla con el color de su estado */
 }
 
 .panel-salud__cabecera svg {

@@ -50,103 +50,137 @@
     <main>
       <div class="contenedor">
 
+        <!--
+          MI ALMACÉN · piezas sin montar en ningún equipo.
+          Es una .tabla-plano: las filas pares se colorean con :nth-child(even)
+          y cada pieza lleva el icono de su categoría (Font Awesome).
+        -->
         <div class="cabecera-pagina">
           <div>
-            <p class="etiqueta-dato">3 piezas guardadas</p>
+            <p class="etiqueta-dato">6 piezas guardadas</p>
             <h1>Mi almacén</h1>
           </div>
           <button type="button" class="btn btn-primario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir componente</button>
         </div>
 
-        <div class="rejilla">
-
-          <article class="tarjeta">
-            <div class="sin-imagen" style="margin-bottom: var(--espacio-md);"><span>Sin imagen</span></div>
-            <div class="tarjeta__cabecera">
-              <div class="tarjeta__cabecera-titulos">
-                <h3>RTX 3060</h3>
-                <p class="texto-pequeno">GPU</p>
-              </div>
-              <span class="badge-estado badge-critico">Crítico</span>
-            </div>
-            <div class="tarjeta__cuerpo">
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Procedencia</span>
-                <span class="tarjeta__fila-valor tarjeta-almacen__procedencia">Torre principal</span>
-              </div>
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Garantía restante</span>
-                <span class="tarjeta__fila-valor cifra">Caducada</span>
-              </div>
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Entrada en almacén</span>
-                <span class="tarjeta__fila-valor cifra">hace 3 meses</span>
-              </div>
-            </div>
-            <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="sin-imagen" style="margin-bottom: var(--espacio-md);"><span>Sin imagen</span></div>
-            <div class="tarjeta__cabecera">
-              <div class="tarjeta__cabecera-titulos">
-                <h3>16 GB DDR4</h3>
-                <p class="texto-pequeno">RAM</p>
-              </div>
-              <span class="badge-estado badge-sano">Sano</span>
-            </div>
-            <div class="tarjeta__cuerpo">
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Procedencia</span>
-                <span class="tarjeta__fila-valor tarjeta-almacen__procedencia">Comprado suelto</span>
-              </div>
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Garantía restante</span>
-                <span class="tarjeta__fila-valor cifra">1 año</span>
-              </div>
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Entrada en almacén</span>
-                <span class="tarjeta__fila-valor cifra">hace 1 mes</span>
-              </div>
-            </div>
-            <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="sin-imagen" style="margin-bottom: var(--espacio-md);"><span>Sin imagen</span></div>
-            <div class="tarjeta__cabecera">
-              <div class="tarjeta__cabecera-titulos">
-                <h3>Fuente 650W</h3>
-                <p class="texto-pequeno">Fuente de alimentación</p>
-              </div>
-              <span class="badge-estado badge-critico">Crítico</span>
-            </div>
-            <div class="tarjeta__cuerpo">
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Procedencia</span>
-                <span class="tarjeta__fila-valor tarjeta-almacen__procedencia">Portátil de trabajo</span>
-              </div>
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Garantía restante</span>
-                <span class="tarjeta__fila-valor cifra">Sin garantía</span>
-              </div>
-              <div class="tarjeta__fila">
-                <span class="tarjeta__fila-etiqueta">Entrada en almacén</span>
-                <span class="tarjeta__fila-valor cifra">hace 5 meses</span>
-              </div>
-            </div>
-            <div class="tarjeta__acciones">
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar en un equipo</button>
-              <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar en Outlet</button>
-            </div>
-          </article>
-
+        <div class="tabla-plano">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Categoría</th>
+                <th>Procedencia</th>
+                <th>Garantía</th>
+                <th>En el almacén</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="pieza-almacen">
+                    <i class="icono-categoria fa-solid fa-display" aria-hidden="true"></i>
+                    <strong>RTX 3060</strong>
+                  </span>
+                </td>
+                <td>GPU</td>
+                <td>Torre principal</td>
+                <td class="cifra" data-estado="critico">Caducada</td>
+                <td class="cifra">hace 3 meses</td>
+                <td><span class="badge-estado badge-critico">Crítico</span></td>
+                <td class="tabla-plano__acciones">
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar</button>
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="pieza-almacen">
+                    <i class="icono-categoria fa-solid fa-memory" aria-hidden="true"></i>
+                    <strong>16 GB DDR4</strong>
+                  </span>
+                </td>
+                <td>RAM</td>
+                <td>Comprado suelto</td>
+                <td class="cifra" data-estado="sano">1 año</td>
+                <td class="cifra">hace 1 mes</td>
+                <td><span class="badge-estado badge-sano">Sano</span></td>
+                <td class="tabla-plano__acciones">
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar</button>
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="pieza-almacen">
+                    <i class="icono-categoria fa-solid fa-plug" aria-hidden="true"></i>
+                    <strong>Fuente 650W</strong>
+                  </span>
+                </td>
+                <td>Fuente</td>
+                <td>Servidor casero</td>
+                <td class="cifra" data-estado="critico">Sin garantía</td>
+                <td class="cifra">hace 5 meses</td>
+                <td><span class="badge-estado badge-critico">Crítico</span></td>
+                <td class="tabla-plano__acciones">
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar</button>
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="pieza-almacen">
+                    <i class="icono-categoria fa-solid fa-fan" aria-hidden="true"></i>
+                    <strong>Noctua NH-D15</strong>
+                  </span>
+                </td>
+                <td>Refrigeración</td>
+                <td>Comprado suelto</td>
+                <td class="cifra" data-estado="sano">hasta 08/2030</td>
+                <td class="cifra">hace 2 meses</td>
+                <td><span class="badge-estado badge-sano">Sano</span></td>
+                <td class="tabla-plano__acciones">
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar</button>
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="pieza-almacen">
+                    <i class="icono-categoria fa-solid fa-hard-drive" aria-hidden="true"></i>
+                    <strong>WD Blue 4 TB</strong>
+                  </span>
+                </td>
+                <td>Almacenamiento</td>
+                <td>Servidor casero</td>
+                <td class="cifra" data-estado="critico">Caducada</td>
+                <td class="cifra">hace 6 meses</td>
+                <td><span class="badge-estado badge-critico">Crítico</span></td>
+                <td class="tabla-plano__acciones">
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar</button>
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="pieza-almacen">
+                    <i class="icono-categoria fa-solid fa-hard-drive" aria-hidden="true"></i>
+                    <strong>Samsung 870 EVO</strong>
+                  </span>
+                </td>
+                <td>Almacenamiento</td>
+                <td>Portátil de trabajo</td>
+                <td class="cifra" data-estado="atencion">hasta 02/2027</td>
+                <td class="cifra">hace 3 semanas</td>
+                <td><span class="badge-estado badge-atencion">Atención</span></td>
+                <td class="tabla-plano__acciones">
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montar</button>
+                  <button type="button" class="btn btn-secundario" data-toggle="modal" data-target="#modalMaqueta"><i class="fa-solid fa-tag" aria-hidden="true"></i> Publicar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
       </div>

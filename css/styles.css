@@ -1119,6 +1119,32 @@ select.campo {
   border-bottom: none;
 }
 
+/* Filas alternas: las pares llevan un fondo algo más claro para seguir
+   cada fila con la vista (almacén, estadísticas y portada) */
+.tabla-plano tbody tr:nth-child(even) {
+  background: rgba(242, 246, 251, 0.05);
+}
+
+.tabla-plano tbody tr {
+  transition: background-color var(--transicion);
+}
+
+/* Al pasar el ratón la fila se marca un poco más */
+.tabla-plano tbody tr:hover {
+  background: rgba(242, 246, 251, 0.09);
+}
+
+/* Cifras y botones en una sola línea */
+.tabla-plano td.cifra,
+.tabla-plano__acciones {
+  white-space: nowrap;
+}
+
+.tabla-plano__acciones .btn {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
 /* Tarjetas de funciones: recuadro discontinuo, como una zona acotada */
 .funcion {
   display: flex;
@@ -1425,9 +1451,24 @@ select.campo {
   border-bottom: none;
 }
 
-/* --- almacen.html --- */
-.tarjeta-almacen__procedencia {
-  color: var(--gris-frio);
+/* --- almacen.html ---
+   Tabla de piezas (.tabla-plano) con un icono por categoría */
+.pieza-almacen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+}
+
+/* Icono de Font Awesome dentro de un círculo, como los números del despiece */
+.icono-categoria {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--hielo);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: var(--hielo);
 }
 
 /* --- outlet.html --- */
@@ -1665,6 +1706,13 @@ select.campo {
   .menu-enlaces {
     flex-direction: row;
     gap: var(--espacio-lg);
+  }
+
+  /* El primer enlace (Inicio) se separa del resto con una línea:
+     a la izquierda la parte pública, a la derecha la aplicación */
+  .menu-enlaces li:first-child {
+    padding-right: var(--espacio-lg);
+    border-right: var(--borde);
   }
 
   .rejilla {

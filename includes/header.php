@@ -80,7 +80,7 @@ function marcar_actual(string $clave, string $pagina_actual): string
             <?php else: ?>
               <!-- Sin sesión: entrar o registrarse -->
               <a href="<?= $raiz ?>pages/login.php" class="btn btn-secundario"<?= marcar_actual('login', $pagina_actual) ?>><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Entrar</a>
-              <a href="<?= $raiz ?>pages/registro.html" class="btn btn-primario"<?= marcar_actual('registro', $pagina_actual) ?>><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Registro</a>
+              <a href="<?= $raiz ?>pages/registro.php" class="btn btn-primario"<?= marcar_actual('registro', $pagina_actual) ?>><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Registro</a>
             <?php endif; ?>
           </div>
         </nav>

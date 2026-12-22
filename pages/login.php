@@ -89,7 +89,7 @@ require __DIR__ . '/../includes/header.php';
             </div>
           </form>
 
-          <p class="pagina-acceso__pie">¿Todavía no tienes cuenta? <a href="registro.html">Regístrate</a></p>
+          <p class="pagina-acceso__pie">¿Todavía no tienes cuenta? <a href="registro.php">Regístrate</a></p>
         </div>
       </div>
     </main>

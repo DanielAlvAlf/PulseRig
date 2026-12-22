@@ -34,7 +34,7 @@ require __DIR__ . '/includes/header.php';
               temperaturas y mantenimientos, y te da el pulso de cada equipo en un Health Score de 0 a 100.
             </p>
             <div class="hero__acciones">
-              <a href="pages/registro.html" class="btn btn-primario"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Dibujar mi primer equipo</a>
+              <a href="pages/registro.php" class="btn btn-primario"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Dibujar mi primer equipo</a>
               <a href="pages/outlet.html" class="btn btn-secundario"><i class="fa-solid fa-tags" aria-hidden="true"></i> Ver el Outlet</a>
             </div>
           </div>

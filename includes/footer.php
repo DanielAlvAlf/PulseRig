@@ -3,6 +3,10 @@
    PulseRig — plantilla de pie
    Cierra lo que abrió includes/header.php: pie de página, scripts y
    etiquetas </div>, </body> y </html>. Usa la misma variable $raiz.
+
+   Variable opcional que puede definir la página:
+     $scripts  lista de JS propios de esa página, con ruta desde la raíz
+               (ej.: ['js/validacion.js']). Se cargan después de main.js.
    ========================================================================== */
 ?>
 
@@ -18,5 +22,8 @@
   </div>
 
   <script src="<?= $raiz ?>js/main.js"></script>
+  <?php foreach ($scripts ?? [] as $script): ?>
+    <script src="<?= $raiz . $script ?>"></script>
+  <?php endforeach; ?>
 </body>
 </html>

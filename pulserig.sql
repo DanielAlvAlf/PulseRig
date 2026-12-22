@@ -21,14 +21,16 @@ SET NAMES utf8mb4;
 
 -- ==========================================================================
 -- Tabla: usuarios
--- Cuenta de acceso a la aplicación. PulseRig es una app personal: no hay
--- roles de administrador ni colaborador, solo "con sesión" o "sin sesión".
+-- Cuenta de acceso a la aplicación. Dos roles:
+--   usuario -> gestiona sus propios equipos, almacén y anuncios del Outlet.
+--   admin   -> además modera el Outlet, gestiona usuarios y el catálogo.
 -- ==========================================================================
 CREATE TABLE usuarios (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nombre        VARCHAR(100) NOT NULL,
   email         VARCHAR(150) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
+  rol           ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario',
   fecha_alta    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_usuarios_email (email)
 ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
@@ -46,6 +48,7 @@ CREATE TABLE equipos (
   tipo           ENUM('torre', 'portatil', 'servidor', 'otro') NOT NULL,
   tipo_otro      VARCHAR(100) NULL,
   fecha_montaje  DATE NOT NULL,
+  foto           VARCHAR(255) NULL COMMENT 'Ruta de la foto subida (uploads/equipos/...)',
   notas          TEXT NULL,
   CONSTRAINT fk_equipos_usuario
     FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE,
@@ -63,7 +66,7 @@ CREATE TABLE componentes (
   id                     INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   usuario_id             INT UNSIGNED NOT NULL,
   equipo_id              INT UNSIGNED NULL,
-  categoria              ENUM('cpu', 'gpu', 'ram', 'almacenamiento', 'placa_base', 'fuente', 'refrigeracion', 'otro') NOT NULL,
+  categoria              ENUM('cpu', 'gpu', 'ram', 'almacenamiento', 'placa_base', 'fuente', 'refrigeracion', 'caja', 'monitor', 'periferico', 'otro') NOT NULL,
   nombre                 VARCHAR(150) NOT NULL,
   marca                  VARCHAR(80) NULL,
   modelo                 VARCHAR(80) NULL,
@@ -147,7 +150,7 @@ CREATE TABLE health_scores (
 -- ==========================================================================
 CREATE TABLE catalogo_componentes (
   id                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  categoria           ENUM('cpu', 'gpu', 'ram', 'almacenamiento', 'placa_base', 'fuente', 'refrigeracion', 'otro') NOT NULL,
+  categoria           ENUM('cpu', 'gpu', 'ram', 'almacenamiento', 'placa_base', 'fuente', 'refrigeracion', 'caja', 'monitor', 'periferico', 'otro') NOT NULL,
   nombre              VARCHAR(150) NOT NULL,
   marca               VARCHAR(80) NULL,
   especificaciones    VARCHAR(255) NULL,
@@ -182,8 +185,8 @@ CREATE TABLE outlet_anuncios (
 -- ==========================================================================
 
 -- --- usuarios ---------------------------------------------------------
-INSERT INTO usuarios (id, nombre, email, password_hash, fecha_alta) VALUES
-  (1, 'Daniel Álvarez Alfonso', 'daniel@example.com', '$2y$10$examplehashexamplehashexamplehashexampleha', '2021-06-01 10:00:00');
+INSERT INTO usuarios (id, nombre, email, password_hash, rol, fecha_alta) VALUES
+  (1, 'Daniel Álvarez Alfonso', 'daniel@example.com', '$2y$10$examplehashexamplehashexamplehashexampleha', 'admin', '2021-06-01 10:00:00');
 
 -- --- equipos ------------------------------------------------------------
 INSERT INTO equipos (id, usuario_id, nombre, tipo, tipo_otro, fecha_montaje, notas) VALUES

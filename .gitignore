@@ -13,3 +13,7 @@ pulserig-datos-prueba/
 
 # Clon antiguo, ya no se usa
 PulseRig/
+
+# Ficheros subidos por los usuarios (solo se versiona la carpeta vacía)
+uploads/*
+!uploads/.gitkeep
